@@ -952,7 +952,7 @@ const SITE_LOOKS={
  "turf":{n:"Turf",d:"Field green with chalk white and a lime accent: football-first, distinctive.",v:{"--paper":"#06120b","--card":"#0d2116","--card2":"#122b1d","--ink":"#f1f8f2","--muted":"#a5c2ae","--line":"#1f3d2b","--accent":"#b4f05a","--steel":"#ffffff","--red":"#ff6b6b"},
    bg:"repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 2px,transparent 2px 90px),radial-gradient(1000px 420px at 50% -140px,rgba(180,240,90,.16),rgba(180,240,90,0) 70%),linear-gradient(#0a1b11 0,#06120b 520px)",hd:"linear-gradient(90deg,#0a1d12,#14351f 55%,#0a1d12)",bar:"linear-gradient(90deg,#ffffff,#b4f05a)",nav:"rgba(6,18,11,.97)",btn:["#b4f05a","#0a1a0f"]}
 };
-(function(){let q=null;try{q=new URLSearchParams(location.search).get("theme")}catch(e){}if(!q)return;const t=SITE_LOOKS[q];
+(function(){let q=null;try{q=new URLSearchParams(location.search).get("theme")}catch(e){}const asked=!!q;if(!q){if(typeof REEDBRAND!=="undefined"&&REEDBRAND)q="slate-ice";else return}if(q==="current")return;const t=SITE_LOOKS[q];
   const css=t?`html:root{${Object.entries(t.v).map(([k,v])=>k+":"+v).join(";")}}
    html body{background:${t.bg}!important;background-attachment:fixed!important}
    header{background:${t.hd}!important}header:after{background:${t.bar}!important}
@@ -968,7 +968,7 @@ const SITE_LOOKS={
   (document.head||document.documentElement).appendChild(st);
   const mk=()=>{if(document.getElementById("thBar"))return;const b=document.createElement("div");b.id="thBar";const u=k=>{const x=new URL(location.href);if(k)x.searchParams.set("theme",k);else x.searchParams.delete("theme");return x.toString()};
     b.innerHTML=`<b style="margin-right:4px">Look preview:</b><a href="${u("current")}" class="${q==="current"?"on":""}">Current</a>${Object.entries(SITE_LOOKS).map(([k,x])=>`<a href="${u(k)}" class="${k===q?"on":""}">${x.n}</a>`).join("")}<a href="${u(null)}">✕ Exit</a><small>${t?t.d:"The site as it is today."} Only you see this while the link has ?theme=.</small>`;document.body.appendChild(b)};
-  if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk)})();
+  if(!asked)return;if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk)})();
 
 
 var PUB=(()=>{try{return /github\.io$/.test(location.hostname)||/[?&]pub=1/.test(location.search)||/lftg/.test(location.hostname)&&!/claude/.test(location.hostname)}catch(e){return false}})();
