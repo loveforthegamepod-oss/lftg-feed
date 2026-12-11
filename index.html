@@ -956,8 +956,8 @@ tr.llflash td{animation:llFlash 2.4s ease-out}@keyframes llFlash{0%,25%{backgrou
 html{accent-color:var(--accent);caret-color:var(--accent);-webkit-tap-highlight-color:transparent}
 a{text-underline-offset:.2em;text-decoration-thickness:from-font}
 td,th,.num,input[type=number]{font-variant-numeric:tabular-nums}
-.ico{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.32em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mxchip .ico,.rivTag .ico,.lm .ico{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.25em}
+svg.rk-ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.32em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mxchip .rk-ic,.rivTag .rk-ic,.lm .rk-ic{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.25em}
 @media (max-width:640px){
   header .brand small{display:none}
   #stamp{white-space:nowrap;font-size:11px;letter-spacing:.01em}
@@ -1314,7 +1314,7 @@ function rivTag(a,h){const r=rivOf(a,h);if(!r)return "";const t=r.name&&r.trophy
 
 /* 2026-12-10 polish: drawn icons in place of emoji in site UI */
 const ICO={trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',ball:'<ellipse cx="12" cy="12" rx="10" ry="6.5" transform="rotate(-35 12 12)"/><path d="M9 15l6-6"/><path d="M10.5 10.5l1.2 1.2M12.3 8.7l1.2 1.2M8.7 12.3l1.2 1.2"/>'};
-function ico(n){return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||""}</svg>`}
+function ico(n){return `<svg class="rk-ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||""}</svg>`}
 /* ===== Every-game record + model recaps (2026-11-24) ===== */
 function egFinal(g){if(g.done&&g.final&&g.final.ap!=null)return g.final;return null}
 function egRows(){const FN={};try{for(const q of (WKJ&&WKJ.g)||[]){if(q[2])continue;(FN[q[3]+"|"+q[4]]=FN[q[3]+"|"+q[4]]||[]).push(q)}}catch(e){}
