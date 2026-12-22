@@ -1,0 +1,108 @@
+import re,subprocess
+js0=open('/home/claude/gameblocks/gb.js').read();css0=open('/home/claude/gameblocks/gb.css').read()
+for p in ['/home/claude/lftg-feed/index.html','/home/claude/lftg-feed/reed.html']:
+    s=open(p).read()
+    # BRAND
+    js,css=(js0,css0) if p.endswith('reed.html') else (js0.replace('RKR','LFTG').replace('Reed’s Picks','Best bets').replace('Reed’s Pick','Best Bet'),css0.replace('color:#0b0f14','color:#fff'))
+    def R(a,b,n=1):
+        global s
+        assert s.count(a)==n,(p,a[:80],s.count(a)); s=s.replace(a,b)
+    if '/*GBCSS*/' not in s:
+        i=s.index('</style>',s.index('.mxdd{margin-top'));s=s[:i]+'\n/*GBCSS*/\n/*GBCSSEND*/\n'+s[i:]
+        R('renderArchive(BW);return}const q=$("boardQ")','renderArchive(BW);return}if(window.GBK){GBK.board();return}const q=$("boardQ")')
+        R('function renderMuList(){','function renderMuList(){if(window.GBK){GBK.list();return}')
+        R('return hd+`<button class="row arc"','if(window.GBK)return GBK.arc(g,d,{meta:rt?meta.slice(1):meta,riv:rt||"",bets:bb});return hd+`<button class="row arc"')
+        R('  const html=G.map(g=>{const key=g.a+"|"+g.h,ln=LN[key]','  const arcOne=g=>{const key=g.a+"|"+g.h,ln=LN[key]')
+        R('<div class="bx" id="bx_${esc(g.eid)}" hidden></div>`}).join("");','<div class="bx" id="bx_${esc(g.eid)}" hidden></div>`};const html=window.GBK?GBK.arcList(G,arcOne):G.map(arcOne).join("");')
+        R('  el.innerHTML=`<p class="arcNote">${note}</p>`+(html||`<div class="status">No games match.</div>`)}','  const out_=`<p class="arcNote">${note}</p>`+(html||`<div class="status">No games match.</div>`);if(window.GBK)GBK.put(el,"arc"+w,out_);else el.innerHTML=out_}')
+        R('if(b.closest("#v-graphics,#tmTiles,','if(b.closest(".gbh,#v-graphics,#tmTiles,')
+        R('document.querySelectorAll("details.mxdd[open] .qbx[data-qbx]")','document.querySelectorAll("details.mxdd[open] .qbx[data-qbx],.gb.open .qbx[data-qbx]")')
+        # shared unit-rank table
+        i=s.index('  const labs=[["Overall rating rank",0]');j=s.index('  const qs=(g.tp||[]).map',i);blk=s[i:j]
+        s=s[:i]+s[j:]
+        fn='function muCmp(g){const A=g.as||[],H=g.hs||[],ta=T(g.a),th=T(g.h);\n'+blk+'  return `<h3>Unit ranks (1 = best of ${N})</h3><div class="cmphd"><span>${badge(g.a)} ${esc(ta.abbr)}</span><span>${esc(th.abbr)} ${badge(g.h)}</span></div><div class="cmp">${cmp}</div>`}\n'
+        i=s.index('function openMatchup0(id){');s=s[:i]+fn+s[i:]
+        R('<h3>Unit ranks (1 = best of ${N})</h3><div class="cmp">${cmp}</div>\n   ${muBreakdown(g)}','${muCmp(g)}\n   ${muBreakdown(g)}\n   ${window.GBK?`<h3 style="margin-top:18px">Matchup simulator</h3><div id="muSim"></div>`:""}')
+        R('$("muIndex").hidden=true;$("muDetail").hidden=false;','if(window.GBK&&$("muSim"))GBK.simUI($("muSim"),g);$("muIndex").hidden=true;$("muDetail").hidden=false;')
+        R('<p class="muted small">Tap a game for show notes: index line, unit ranks for both teams and talking points.</p>','<p class="muted small">Tap a game for the full breakdown: win chance, unit ranks, key players, talking points and a simulator.</p>')
+        i=s.index('<script>/* ===== Sim video (Dec 19');s=s[:i]+'<script>/*GBJS*/</script>\n'+s[i:]
+    if 'const spk_=' not in s:
+        R('if(LIVEL&&LIVEL.h&&LIVEL.h[g.id])sp=`<div class="mxsp">${llSpark(LIVEL.h[g.id],g.model)}','const spk_=LIVEL&&LIVEL.h&&LIVEL.h[g.id]?llSpark(LIVEL.h[g.id],g.model):"";if(spk_)sp=`<div class="mxsp">${spk_}')
+        R('${pj||`<span class="muted">—</span>`}','${pj}')
+    if 'GBK.props(' not in s.split('<script>/*GBJS*/')[0]: # PPBLOCKS
+        R('  L.innerHTML=items.length?items.map(({x,mks,best,np})=>{const mk=ppMk','  const rowOf_=({x,mks,best,np})=>{const mk=ppMk')
+        R('<div class="ppb">${ppDetail(x)}</div></details>`}).join(""):`<p class="muted">No players match.</p>`;','<div class="ppb">${ppDetail(x)}</div></details>`};if(srt==="game"&&window.GBK){GBK.props(L,items,rowOf_,hasLines);try{renderPropGrades()}catch(e){}renderPropRec();return}L._ps=null;L.classList.remove("gbList");\n  L.innerHTML=items.length?items.slice(0,150).map(rowOf_).join(""):`<p class="muted">No players match.</p>`;try{renderPropGrades()}catch(e){}')
+        R('  items=items.slice(0,150);\n','')
+        R('  const P=ppPlayers();const ev=[];if(hasLines)','  const gOpen_=(PP.g||[]).map(p=>window.GBK?GBK.propOpen(p):true);const P=ppPlayers().filter(x=>gOpen_[x.gi]);const ev=[];if(hasLines)')
+        R('<div class="s">${PP.g.length} games</div>','<div class="s">${gOpen_.filter(Boolean).length} games left to play</div>')
+        R('<option value="edge">Sort: best edge</option><option value="proj">Sort: projection</option><option value="game">Sort: game</option>','<option value="game">View: by game</option><option value="edge">List: best edge</option><option value="proj">List: projection</option>')
+        R('</span> `:"")+`Projections for every starting QB','</span> `:"")+`Updated ${new Date(PP.u).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"})}.${hasLines?" Best price across 10 books.":""} Tap a game for every player, or a player to check your own line.<details class="ppHow"><summary>How the projections and plays work</summary><p>Projections for every starting QB')
+        R("type the line you see to get the model's read.`}`;","type the line you see to get the model's read.`}</p></details>`;")
+        R('for(const x of PPG.list)M[pgKey(x[0],x[2])]','for(const x of PPG.list)if(!PP||!PP.g||!x[10]||PP.g.some(q=>String(q[0])===String(x[10])))M[pgKey(x[0],x[2])]')
+        R('function renderPropGrades(){const el=$("pgBody");if(!el)return;','function renderPropGrades(){const el=$("pgBody");if(!el)return;try{if(PP&&PP.gr&&PP.gr.list&&(!PPG||!(Date.parse(PPG.u)>Date.parse(PP.gr.u))))PPG=PP.gr}catch(e){}')
+        # tighter player rows
+    # ---- app layer (home, bracket simulator, share, fan picks, install, speed) ----
+    LF=not p.endswith('reed.html')
+    if '/*APPJS*/' not in s:
+        ic='<svg viewBox="0 0 24 24">'
+        R('<nav class="tabs" aria-label="Sections">\n','<nav class="tabs" aria-label="Sections">\n  <a href="#home" data-v="home">'+ic+'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>\n')
+        i=s.index('</nav>',s.index('<nav class="tabs"'));s=s[:i]+'  <a role="button" href="#menu" data-ax="more">'+ic+'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</a>\n'+s[i:]
+        rv=re.search(r'<section class="view" id="v-bracket">\s*(<div class="controls".*?</div>)',s).group(1)
+        rv2=rv.replace('btn primary" href="#bracket"','btn" href="#bracket"')
+        rv2=rv2[:-6]+'<a class="btn primary" href="#bracketsim">Bracket simulator</a></div>'
+        sec='<section class="view" id="v-home"><div id="axHome"><div class="status">Loading…</div></div></section>\n\n  <section class="view" id="v-bracketsim">\n    '+rv2+'\n    <h1>Bracket simulator</h1>\n    <p class="muted small">Tap a team to send it through, simulate one game, or play out the whole playoff.</p>\n    <div id="bsOut"><div class="status">Loading…</div></div>\n  </section>\n\n  <section class="view" id="v-app">\n    <h1>Get the app</h1>\n    <div id="apBody"></div>\n  </section>\n\n  '
+        s=s.replace('<section class="view" id="v-bets">',sec+'<section class="view" id="v-bets">',1)
+        s=re.sub(r'(<a class="btn(?: primary)?" href="#bracket">CFP bracket</a>)(?!<a class="btn primary" href="#bracketsim">)',r'\1<a class="btn" href="#bracketsim">Bracket simulator</a>',s)
+        R('<p class="muted small" id="pkSub"></p>','<p class="muted small" id="pkSub"></p>\n    <div id="fanBox"></div>')
+        R('function route(){let v=(location.hash||"#bets").slice(1);','function defView(){try{return localStorage.getItem("rk_myteam")||matchMedia("(display-mode:standalone)").matches?"#home":"#bets"}catch(e){return "#bets"}}\nfunction route(){let v=(location.hash||defView()).slice(1);')
+        R('v==="bracket"||v==="proj"||v==="computers"','v==="bracket"||v==="bracketsim"||v==="proj"||v==="computers"')
+        R('a.toggleAttribute("aria-current",a.dataset.v===nv))}','{if(a.dataset.v===nv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(window.APPX)try{APPX.view(v)}catch(e){console.log(e)}}')
+        s=s.replace('document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===nv)','document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===nv)')
+        R('renderLogoStatus();renderPredict(true)})}','renderLogoStatus();renderPredict(true);try{if(window.APPX)APPX.render()}catch(e){console.log(e)}})}')
+        R('function renderPickem(){const el=$("pkGames");if(!el)return;','function renderPickem(){const el=$("pkGames");if(!el)return;if(isViewer()&&window.APPX){APPX.beat();return}')
+        # update check: headers only, not a second copy of the page
+        R('const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();let h=0;for(let i=0;i<t.length;i+=7)h=(h*31+t.charCodeAt(i))|0;','const r=await fetch(location.pathname+"?_v="+Date.now(),{method:"HEAD",cache:"no-store"});if(!r.ok)return;const h=r.headers.get("last-modified")||r.headers.get("etag");if(!h)return;')
+        # small logos on badges; full size only on graphics
+        R('const t=T(n),u=logoURL(n,false);return `<span class="tb','const t=T(n),u=smLogo(logoURL(n,false));return `<span class="tb')
+        R('function badge(n,lg){','const smLogo=u=>{const m=u&&/^https:\\/\\/a\\.espncdn\\.com(\\/i\\/teamlogos\\/ncaa\\/500\\/\\d+\\.png)$/.exec(u);return m?"https://a.espncdn.com/combiner/i?img="+m[1]+"&w=144&h=144":u};\nfunction badge(n,lg){')
+        R('<img src="${u}" alt="" data-n="${esc(n)}"></span>`:esc(t.abbr)}</span>`}','<img src="${u}" alt="" data-n="${esc(n)}"${/^https/.test(u)?\' crossorigin="anonymous"\':""}></span>`:esc(t.abbr)}</span>`}')
+        # header mark + icons
+        u0='brand.png?v=1' if LF else 'rk-logo.png?v=1'
+        i=s.index('function brandMark(){');j=s.index('\n',i);b=s[i:j]
+        k0=b.index('try{for(const r of ["icon"');k1=b.index('}catch(e){}',k0)+len('}catch(e){}')
+        b=b[:k0]+b[k1:];b=b.replace('const u="'+u0+'"','const u="mark-96.png"');s=s[:i]+b+s[j:]
+        if LF: R('<title>LFTG','<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><title>LFTG')
+        else: R('<link rel="apple-touch-icon" href="rk-logo.png?v=1"><link rel="icon" href="rk-logo.png?v=1">','<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">')
+        R('<link rel="preconnect" href="https://fonts.googleapis.com">','<link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">')
+        # fonts: page fonts now, the 15 graphics fonts only when a graphic is drawn
+        m=re.search(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">',s);full=m.group(1);cut=full.index('&family=Bebas+Neue')
+        gfx='https://fonts.googleapis.com/css2?'+full[cut+1:]
+        s=s.replace(full,full[:cut]+'&display=swap',1)
+        R('async function loadPicked(){','let GFXF=null;function gfxFonts(){return GFXF||(GFXF=new Promise(r=>{const l=document.createElement("link");l.rel="stylesheet";l.href="'+gfx+'";l.onload=l.onerror=()=>r();document.head.appendChild(l);setTimeout(r,6000)}))}\nasync function loadPicked(){await gfxFonts();')
+        # saved data: paint from the last visit at once, keep working offline
+        R('function dfetch(u,o){if(PUB&&/^data\\//.test(u))return ghApi("files/"+u.slice(5));return fetch(u,o)}','''const DK=f=>"https://data.local/"+f;
+async function dSave(f,r){try{if(!r||!r.ok||!window.caches)return r;const c=r.clone();const b=await c.blob();const C=await caches.open("rk-data");await C.put(DK(f),new Response(b,{headers:{"content-type":"application/json"}}))}catch(e){}return r}
+async function dSaved(f){try{if(!window.caches)return null;const C=await caches.open("rk-data");return (await C.match(DK(f)))||null}catch(e){return null}}
+function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);return ghApi(f).then(r=>{if(r&&r.ok){dSave(f,r.clone());return r}if(r&&r.status===404)return r;return dSaved(f).then(x=>x||r)}).catch(e=>dSaved(f).then(x=>{if(x)return x;throw e}))}return fetch(u,o)}''')
+        R('const load=async f=>{try{const r=await ghApi(f);if(!r||!r.ok)return false;const b=await r.json();','const load=async (f,old)=>{try{const r=old||await ghApi(f);if(!r||!r.ok)return false;if(old&&lastT[f])return false;if(!old)dSave(f,r.clone());const b=await r.json();if(old&&lastT[f])return false;')
+        R('if(!b||!b.docs)return false;lastT[f]=Date.now();','if(!b||!b.docs)return false;if(!old)lastT[f]=Date.now();')
+        R('const ready=Promise.all([first(),load("live.json")]);','dSaved("core.json").then(x=>x&&load("core.json",x));\n  const ready=Promise.all([first(),load("live.json")]);')
+        # analytics after the page is up
+        s=s.replace('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ9S8726"></script>','<script>addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ9S8726";document.head.appendChild(s)})</script>')
+        i=s.index('<script>/*GBJS*/');j=s.index('</script>',i)+9;s=s[:j]+'<script>/*APPJS*/</script>'+s[j:]
+    import json
+    aj=open('/home/claude/gameblocks/app.js').read();qr=json.load(open('/home/claude/gameblocks/qr.json'));aj=aj.replace('/*QR*/""',json.dumps(qr['lf' if LF else 'rk']).replace('</','<\\/'))
+    if LF:
+        i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
+        aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
+    css=css+open('/home/claude/gameblocks/app.css').read()
+    i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
+    i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
+    i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
+    sv=open('/home/claude/simvid/simvid.js').read();i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
+    open(p,'w').write(s)
+    for m in re.findall(r'<script>(.*?)</script>',s,re.S):
+        open('/tmp/c.js','w').write(m)
+        r=subprocess.run(['node','--check','/tmp/c.js'],capture_output=True,text=True)
+        if r.returncode: print('FAIL',p,r.stderr[:300])
+print('patched')

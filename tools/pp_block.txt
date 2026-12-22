@@ -1,0 +1,12 @@
+    if 'GBK.props(' not in s.split('<script>/*GBJS*/')[0]: # PPBLOCKS
+        R('  L.innerHTML=items.length?items.map(({x,mks,best,np})=>{const mk=ppMk','  const rowOf_=({x,mks,best,np})=>{const mk=ppMk')
+        R('<div class="ppb">${ppDetail(x)}</div></details>`}).join(""):`<p class="muted">No players match.</p>`;','<div class="ppb">${ppDetail(x)}</div></details>`};if(srt==="game"&&window.GBK){GBK.props(L,items,rowOf_,hasLines);try{renderPropGrades()}catch(e){}renderPropRec();return}L._ps=null;L.classList.remove("gbList");\n  L.innerHTML=items.length?items.slice(0,150).map(rowOf_).join(""):`<p class="muted">No players match.</p>`;try{renderPropGrades()}catch(e){}')
+        R('  items=items.slice(0,150);\n','')
+        R('  const P=ppPlayers();const ev=[];if(hasLines)','  const gOpen_=(PP.g||[]).map(p=>window.GBK?GBK.propOpen(p):true);const P=ppPlayers().filter(x=>gOpen_[x.gi]);const ev=[];if(hasLines)')
+        R('<div class="s">${PP.g.length} games</div>','<div class="s">${gOpen_.filter(Boolean).length} games left to play</div>')
+        R('<option value="edge">Sort: best edge</option><option value="proj">Sort: projection</option><option value="game">Sort: game</option>','<option value="game">View: by game</option><option value="edge">List: best edge</option><option value="proj">List: projection</option>')
+        R('</span> `:"")+`Projections for every starting QB','</span> `:"")+`Updated ${new Date(PP.u).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"})}.${hasLines?" Best price across 10 books.":""} Tap a game for every player, or a player to check your own line.<details class="ppHow"><summary>How the projections and plays work</summary><p>Projections for every starting QB')
+        R("type the line you see to get the model's read.`}`;","type the line you see to get the model's read.`}</p></details>`;")
+        R('for(const x of PPG.list)M[pgKey(x[0],x[2])]','for(const x of PPG.list)if(!PP||!PP.g||!x[10]||PP.g.some(q=>String(q[0])===String(x[10])))M[pgKey(x[0],x[2])]')
+        R('function renderPropGrades(){const el=$("pgBody");if(!el)return;','function renderPropGrades(){const el=$("pgBody");if(!el)return;try{if(PP&&PP.gr&&PP.gr.list&&(!PPG||!(Date.parse(PPG.u)>Date.parse(PP.gr.u))))PPG=PP.gr}catch(e){}')
+        # tighter player rows
