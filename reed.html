@@ -647,6 +647,33 @@ body.gsim #gfxPrev,body.gsim #gfxSave,body.gsim #gfxEdit,body.gsim #pgBar,body.g
 @media(min-width:641px){.mhV{transform:translateX(7px)}.mhC b{transform:translateX(-7px)}}
 @media(min-width:861px) and (max-width:1120px){nav.tabs{gap:0!important;justify-content:space-between!important;padding-inline:8px!important}nav.tabs a{padding-inline:clamp(5px,1vw,11px)!important;font-size:clamp(11px,1.5vw,14.5px)!important;gap:5px!important;letter-spacing:.02em!important}}
 @media(min-width:861px) and (max-width:985px){nav.tabs a svg{display:none!important}}
+/* ===== live board ===== */
+#lbSt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:0 0 12px}#lbSt[hidden]{display:none}.lbDot{width:8px;height:8px;border-radius:50%;background:var(--good)}.lbDot.old{background:var(--warn)}#lbSt b{color:var(--warn);font-weight:600}
+.lbG{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}.lbG.one{grid-template-columns:minmax(0,1fr)}
+.lbC{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;min-width:0}.lbC.call{border-color:var(--good)}
+.lbS{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 10px}.lbSc{display:grid;gap:6px}
+.lbT{display:flex;align-items:center;gap:10px;font:600 20px/1 var(--display);letter-spacing:.02em}.lbT>*:first-child{flex:0 0 auto}.lbT em{margin-left:auto;font:400 32px/1 Anton,var(--display);font-variant-numeric:tabular-nums}.lbT.lo b,.lbT.lo em{color:var(--muted)}
+.lbPos{width:11px;height:7px;border-radius:50%;background:#d98c4a;transform:rotate(-18deg)}
+.lbCk{display:grid;justify-items:end;gap:4px;min-width:112px;max-width:150px;text-align:right;font-size:13px;line-height:1.3;color:var(--muted)}.lbCk b{font:600 18px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}.lbRz{color:#ff8f8f;font-weight:600}
+.lbW{padding:0 16px 12px}.lbWb{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;background:var(--card)}.lbWb i{background:color-mix(in srgb,var(--a) 72%,#fff);transition:width .5s cubic-bezier(.2,.8,.2,1)}.lbWb i+i{flex:1;background:color-mix(in srgb,var(--h) 72%,#fff)}
+.lbWt{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.lbWt span:nth-child(2){color:var(--muted);font-weight:400}
+.lbKs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}.lbK{padding:12px 16px 14px;min-width:0;display:grid;gap:8px;align-content:start}.lbK+.lbK{border-left:1px solid var(--line)}.lbK.go{background:color-mix(in srgb,var(--good) 11%,transparent)}
+.lbK p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}.lbKh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.lbK .pill{margin:0;white-space:nowrap}.lbK .btn{justify-self:start}
+.lbL{font:400 26px/1.1 Anton,var(--display);letter-spacing:.01em}.lbF{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:var(--muted)}.lbF b{color:var(--ink);font-weight:600}
+.lbM{position:relative;height:6px;border-radius:99px;background:var(--mutedbg)}.lbM i{display:block;height:100%;border-radius:99px;background:var(--muted);transition:width .4s}.lbM.wa i{background:var(--steel)}.lbM.go i{background:var(--good)}.lbM u{position:absolute;left:40%;top:-3px;width:2px;height:12px;background:var(--ink);opacity:.75}
+.lbBest{font-size:13px;color:var(--muted)}.lbBest b{color:var(--ink)}
+.lbB{margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.lbD{border-top:1px solid var(--line)}.lbD summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;list-style:none}.lbD summary::-webkit-details-marker{display:none}.lbD summary::after{content:"";width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.lbD[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}.lbDb{padding:0 16px 14px}.lbN{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.45;color:var(--muted)}.lbN li+li{margin-top:6px}
+.lbA{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.lbC.hit .lbT em{animation:lbHit 1.6s ease-out}@keyframes lbHit{0%{color:var(--accent)}60%{color:var(--accent)}}
+.lbE{display:grid;gap:4px;padding:20px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.lbE b{font:600 18px var(--display)}.lbE span{color:var(--muted);font-size:14px}.lbNh{margin:18px 0 8px}
+.lbNx{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.lbNx button{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:600 15px var(--display);text-align:left;cursor:pointer}.lbNx button:hover{border-color:var(--accent)}.lbNx span{color:var(--muted)}.lbNx em{margin-left:auto;font:500 13px var(--body);color:var(--ink)}.lbNx small{flex-basis:100%;font:400 13px var(--body);color:var(--muted)}
+.lbHow{margin:0 0 14px;font-size:14px}.lbHow summary{cursor:pointer;color:var(--accent);min-height:32px;display:inline-flex;align-items:center}.lbHow p{margin:6px 0 0}
+#lvCalcBox{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}#lvCalcBox>summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;min-height:52px;padding:8px 16px;cursor:pointer;font:600 17px var(--display);list-style:none}#lvCalcBox>summary::-webkit-details-marker{display:none}#lvCalcBox>summary span{font:400 13px var(--body);color:var(--muted)}#lvCalcBox>summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}#lvCalcBox[open]>summary::after{transform:rotate(-135deg)}#lvCalcBox>div.lbCb{padding:0 16px 16px}#v-live .lvsc input{border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);min-height:40px}
+@media (min-width:860px){.lbG.one .lbC{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.lbG.one .lbKs{grid-column:2;grid-row:1/3;border-top:0;border-left:1px solid var(--line)}.lbG.one .lbS{align-content:end;padding-top:20px}.lbG.one .lbB,.lbG.one .lbD,.lbG.one .lbA{grid-column:1/-1}}
+@media (max-width:420px){.lbS,.lbW{padding-left:14px;padding-right:14px}.lbK{padding:12px}.lbL{font-size:22px}.lbCk{min-width:96px;max-width:112px}}
+@media (prefers-reduced-motion:reduce){.lbC.hit .lbT em{animation:none}.lbWb i,.lbM i,.lbD summary::after{transition:none}}
+#v-live details.lbD{margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}#v-live details.lbD>summary{padding:0 16px;margin:0}#v-live details.lbHow{margin:0 0 12px;padding:0;border:0;background:none;box-shadow:none}#v-live details.lbHow>summary{padding:0}#v-live details#lvCalcBox{padding:0}#v-live details#lvCalcBox>summary{padding:8px 16px;margin:0}
 /*GBCSSEND*/
 </style>
 </head>
@@ -832,10 +859,10 @@ body.gsim #gfxPrev,body.gsim #gfxSave,body.gsim #gfxEdit,body.gsim #pgBar,body.g
   <section class="view" id="v-live">
     <div class="controls" role="group" aria-label="Bets views"><a class="btn" href="#bets">Reed’s Picks</a><a class="btn" href="#parlays">Parlays</a><a class="btn" href="#props">Reed’s Props</a><a class="btn" href="#propparlays">Prop parlays</a><a class="btn" href="#pickem">Beat Reed</a><a class="btn primary" href="#live">Live</a><a class="btn" href="#totals">Totals</a><a class="btn" href="#windows">By window</a><a class="btn" href="#meter">Upset Radar</a><a class="btn" href="#lines">Line movement</a></div>
     <h1>Live betting</h1>
-    <p class="muted small">Type in the score, clock and your book's live line. RKR updates its pregame number for the score and time left, starts from the pregame closing line (frozen at kickoff) plus 30% of RKR's disagreement on the side and 15% on the total, adjusts for the score, the time left and who has the ball using patterns from 6,400+ games drive by drive (scoring pace so far barely predicts the rest; big leads shrink a little; scoring is back-loaded; totals have a long upper tail, so overs are watch-only), and tells you whether the live number is worth it. Momentum by itself isn't a reason to bet: the calls look for spots where the live line has moved further than the game state justifies.</p>
-    <h2 style="margin-top:6px">Live board</h2>
+    <p class="muted">Every game in progress: the live line, our fair number and whether the gap is worth a bet.</p>
+    <details class="lbHow"><summary>How the calls work</summary><p class="muted small">A Jump in needs a 60% chance and 4 or more points of value. A Watch is 55% or better. Everything else is a Pass, and most live lines are. The mark on each bar is the 60% line.</p><p class="muted small">RKR updates its pregame number for the score and time left, starts from the pregame closing line (frozen at kickoff) plus 30% of RKR's disagreement on the side and 15% on the total, adjusts for the score, the time left and who has the ball using patterns from 6,400+ games drive by drive (scoring pace so far barely predicts the rest; big leads shrink a little; scoring is back-loaded; totals have a long upper tail, so overs are watch-only), and tells you whether the live number is worth it. Momentum by itself isn't a reason to bet: the calls look for spots where the live line has moved further than the game state justifies.</p></details>
     <div id="lvBoard"></div>
-    <h2>Calculator</h2>
+    <details id="lvCalcBox"><summary>Live calculator <span>Try your own score, clock or line</span></summary><div class="lbCb">
     <div class="controls"><label for="lvGame" class="small">Game</label><select id="lvGame" style="flex:1;min-width:220px" aria-label="Game"></select></div>
     <p class="small muted" id="lvAuto" style="margin:4px 0"></p><div class="card" style="padding:12px 14px" id="lvCalc"></div>
     <div id="lvOut" style="margin-top:10px"></div>
@@ -845,6 +872,7 @@ body.gsim #gfxPrev,body.gsim #gfxSave,body.gsim #gfxEdit,body.gsim #pgBar,body.g
       <p class="small muted">Spread line is for the team you pick (−3.5 = laying 3.5). Uses the game picked in the calculator.</p></details>
     <h2>Entry plan</h2>
     <div id="lvPlan"></div>
+    </div></details>
     <h2>Live bet log</h2>
     <p class="muted small">Every live bet you log is graded from the final score. "Jump in" calls are tracked apart from bets the model didn't call, so we can see whether the calls actually win. Live model v2 thresholds: 60% and 4 pts on sides and unders; overs are watch-only. Real validation comes from logged live lines.</p>
     <div class="tiles" id="lvTiles"></div>
@@ -4845,7 +4873,7 @@ function lvMerge(cur,mine){const del=new Set([...((cur&&cur.del)||[]),...((mine&
   return {bets:[...M.values()].sort((a,b)=>String(a.ts).localeCompare(String(b.ts))),del:[...del].slice(-300)}}
 let LVSAVING=false,LVAGAIN=false;
 function lvSave(){lvLocal();clearTimeout(LVT);LVT=setTimeout(lvWrite,300)}
-async function lvWrite(){if(!DB){lvMsg("Not signed in: saved on this device only. Open the hub from your Claude account to sync.",true);LVT=null;return}if(LVSAVING){LVAGAIN=true;return}LVSAVING=true;
+async function lvWrite(){if(PUB){lvMsg("Saved on this device.");LVT=null;return}if(!DB){lvMsg("Not signed in: saved on this device only. Open the hub from your Claude account to sync.",true);LVT=null;return}if(LVSAVING){LVAGAIN=true;return}LVSAVING=true;
   try{let cur=null;try{const sn=await DB.doc("live/log").get();cur=sn&&(typeof sn.data==="function"?sn.data():sn.data)||null}catch(e){}
     const m=lvMerge(cur,LVLOG);const ed=LVLOG.ed;LVLOG=m;await DB.doc("live/log").set(JSON.parse(JSON.stringify(m)));if(ed)delete LVLOG.ed;lvLocal();lvMsg(`Saved · ${m.bets.length} live bet${m.bets.length===1?"":"s"} in the log.`);renderLiveLog(true)}
   catch(e){lvMsg("Couldn't save to the hub ("+(e&&e.message||e)+"). It's kept on this device and will retry.",true);setTimeout(()=>lvSave(),15000)}
@@ -5275,7 +5303,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-tkid]");if
 /* ---------- Box score window ---------- */
 let BXID=null,BXT=null;const BXCAT=[["passing","Passing"],["rushing","Rushing"],["receiving","Receiving"],["defensive","Defense"],["interceptions","Interceptions"],["fumbles","Fumbles"],["kickReturns","Kick returns"],["puntReturns","Punt returns"],["kicking","Kicking"],["punting","Punting"]];
 function bxDlg(){let d=$("bxDlg");if(!d){d=document.createElement("dialog");d.id="bxDlg";d.className="bxdlg";d.innerHTML=`<div class="bxin"><button type="button" class="bxx" aria-label="Close">×</button><div id="bxBody"></div></div>`;document.body.appendChild(d);
-  d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".bxx"))bxClose();const b=e.target.closest("[data-bxlive]");if(b){bxClose();LV.gid=b.dataset.bxlive;location.hash="#live";setTimeout(()=>{try{renderLive();$("lvCalc").scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}},150)}const m=e.target.closest("[data-bxmu]");if(m){bxClose();openMatchup(m.dataset.bxmu)}});
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".bxx"))bxClose();const b=e.target.closest("[data-bxlive]");if(b){bxClose();LV.gid=b.dataset.bxlive;location.hash="#live";setTimeout(()=>{try{renderLive();const c_=document.querySelector(`.lbD[data-lvdd="${LV.gid}"]`);(c_?c_.closest(".lbC"):$("lvBoard")).scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}},250)}const m=e.target.closest("[data-bxmu]");if(m){bxClose();openMatchup(m.dataset.bxmu)}});
   d.addEventListener("close",()=>{BXID=null;clearTimeout(BXT)})}return d}
 function bxClose(){const d=$("bxDlg");if(d&&d.open)d.close();BXID=null;clearTimeout(BXT)}
 async function bxOpen(id){const d=bxDlg();BXID=id;const g=allGames().find(x=>String(x.id)===id);if(!g)return;const pv=MUH.isPre(g);$("bxBody").innerHTML=pv?"":bxHead(g,null)+`<div class="status">Loading box score…</div>`;if(pv)MUH.preview(g,$("bxBody"));if(!d.open)try{d.showModal()}catch(e){d.setAttribute("open","")}bxLoad(id)}
@@ -5404,7 +5432,7 @@ function lvFeedInit(){const v=$("v-live");if(!v)return;
   v.addEventListener("input",e=>{const id=e.target.id||"";if(/^lv-(as|hs|q|clk|fav|sp|tot)$/.test(id)&&LV.gid){const s=lvState(LV.gid);if(s.auto!==false){s.auto=false;lvAutoTag()}}},true);
   v.addEventListener("click",e=>{if(e.target.closest("[data-lvadd],[data-lvq]")&&LV.gid){const s=lvState(LV.gid);if(s.auto!==false){s.auto=false;setTimeout(lvAutoTag,0)}}},true)}
 function lvAutoTag(){const el=$("lvAuto");if(!el||!LV.gid)return;const F=LVFEED&&LVFEED.g&&LVFEED.g[LV.gid];const s=lvState(LV.gid);
-  el.innerHTML=!F||F.done?"":s.auto===false?`Manual numbers · <button type="button" class="pkx" data-lvauto="1">Back to live feed</button>`:`<span style="color:var(--good)">●</span> Live feed: score, line and total fill in automatically${F.book?` (${esc(F.book==="cons"?bookTag(F):F.book==="draftkings"?"DraftKings":"FanDuel")})`:""}. Clock is estimated; fix it if it's off.`}
+  el.innerHTML=!F||F.done?"":s.auto===false?`Manual numbers · <button type="button" class="pkx" data-lvauto="1">Back to live feed</button>`:`<span style="color:var(--good)">●</span> Live feed: score, line and total fill in automatically${F.book?` (${esc(F.book==="cons"?bookTag(F):F.book==="draftkings"?"DraftKings":"FanDuel")})`:""}. ${F.rt||F.cs==="espn"?"":"Clock is estimated; fix it if it's off."}`}
 lvFeedInit();
 (function siteUpd(){if(!PUB)return;let base=null;async function chk(){try{const r=await fetch(location.pathname+"?_v="+Date.now(),{method:"HEAD",cache:"no-store"});if(!r.ok)return;const h=r.headers.get("last-modified")||r.headers.get("etag");if(!h)return;if(base==null){base=h;return}
   if(h!==base){if(document.hidden){location.reload();return}if(!document.getElementById("lvUpd")){const b=document.createElement("button");b.id="lvUpd";b.className="lvupd";b.textContent="New update — tap to refresh";b.onclick=()=>location.reload();document.body.appendChild(b)}}}catch(e){}}
@@ -5833,6 +5861,64 @@ function page(g){if(isPre(g)){const e=(typeof ESPNEID!=="undefined"&&ESPNEID[Str
 setTimeout(()=>avLoad(),1500);
 window.MUH={page,head,preview,isPre,extra,proj,players};
 })();
+/* ===== live board (Dec 22): one card per game, only changed cards are redrawn ===== */
+(function(){if(typeof renderLiveBoard!=="function")return;
+const BK={fanduel:"FanDuel",draftkings:"DraftKings",williamhill_us:"Caesars",caesars:"Caesars",bovada:"Bovada",hardrockbet:"Hard Rock",betmgm:"BetMGM",courtside:"Courtside",fanatics:"Fanatics",espnbet:"theScore",betrivers:"BetRivers",betonlineag:"BetOnline",lowvig:"LowVig",mybookieag:"MyBookie",ballybet:"Bally Bet",betparx:"betPARX",fliff:"Fliff",rebet:"ReBet"};
+const pct=x=>Math.round(x*100)+"%",rk=v=>v==="Jump in"?0:v==="Watch"?1:2;let FIL="all",CARDS=new Map(),HTML=new Map(),ORD="",TOP="",WAIT=null;
+const on=()=>{const v=$("v-live");return v&&v.classList.contains("on")};
+const pill=v=>`<span class="pill p-${v==="Jump in"?"bb":v==="Watch"?"lean":"pass"}">${v}</span>`;
+const mins=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?"just now":m+" min ago"};
+/* best number for the side we're looking at, across the books in the last pull */
+function best(id,kind,side,L){const v=LIVEL&&LIVEL.ip&&LIVEL.ip[id];if(!v||!Array.isArray(v[4])||Date.now()-v[3]*6e4>10*6e4)return "";let b=null,w=[];
+  for(const [bk,h,t] of v[4]){const raw=kind==="sp"?h:t;if(raw==null)continue;const val=kind==="sp"?(side==="h"?+raw:-raw):+raw;const good=kind==="tt"&&side==="o"?-val:val;if(b==null||good>b.g){b={g:good,val};w=[bk]}else if(good===b.g)w.push(bk)}
+  if(!b||w.length===v[4].length)return "";const cur=kind==="tt"&&side==="o"?-L:L;if(b.g<=cur)return "";const n=w.map(x=>BK[x]||x);
+  return `<div class="lbBest">Best number: <b>${kind==="sp"?ln(b.val):(side==="o"?"Over ":"Under ")+b.val}</b> at ${esc(n.slice(0,2).join(", "))}${n.length>2?` +${n.length-2}`:""}</div>`}
+/* 50% to 75% bar: the notch is the 60% a Jump in needs */
+const meter=(p,v)=>`<div class="lbM ${v==="Jump in"?"go":v==="Watch"?"wa":""}" role="img" aria-label="${pct(p)} chance; a Jump in needs 60%"><i style="width:${Math.max(2,Math.min(100,(p-.5)*400)).toFixed(0)}%"></i><u></u></div>`;
+function market(g,id,r,kind){const x=kind==="sp"?r.sp:r.tt,nm=kind==="sp"?"Spread":"Total";if(!x)return `<div class="lbK off"><div class="lbKh"><span>${nm}</span></div><p>${kind==="sp"?"No live spread posted right now.":"No live total posted right now."}</p></div>`;
+  const L=kind==="sp"?Math.round(x.lineSide*2)/2:x.L,lab=kind==="sp"?`${esc(T(x.side==="h"?g.h:g.a).abbr)} ${ln(L)}`:`${x.side==="o"?"Over":"Under"} ${L}`,v=x.ver.v;
+  const fair=kind==="sp"?lvSpS(g,r.fairHS):hfv(Math.round(r.FT*2)/2),why=v==="Watch"&&kind==="tt"&&x.side==="o"?"Overs are watch-only: they went 14-26 against real live lines in Weeks 11 and 12.":v==="Jump in"?`${snN(x.edge)} points of value at this number.`:String(x.ver.why||"").replace(/^\d+%: close\. /,"").replace(" more pts)"," more points)").replace(" or a stop.",".");
+  return `<div class="lbK ${v==="Jump in"?"go":v==="Watch"?"wa":""}"><div class="lbKh"><span>${nm}</span>${pill(v)}</div><div class="lbL">${lab}</div><div class="lbF"><span>Fair <b>${esc(fair)}</b></span><span><b>${pct(x.p)}</b> to ${kind==="sp"?"cover":"hit"}</span></div>${meter(x.p,v)}${best(id,kind,x.side,L)}${why&&v!=="Pass"?`<p>${esc(why)}</p>`:""}${v!=="Pass"?`<button type="button" class="btn" data-lblog="${esc(id)}|${kind==="sp"?"spread":"total"}">Log this bet</button>`:""}</div>`}
+const lvSpS=(g,hs)=>Math.abs(hs)<.25?"Pick'em":(hs<0?T(g.h).abbr:T(g.a).abbr)+" \u2212"+snN(hs);
+function sit(g,id,F){const E=espnFresh()&&ESPNL.g[id],a=E&&!E.done&&E.sit;if(a&&a.pos)return{pos:a.pos===g.h?"h":a.pos===g.a?"a":"",dd:a.dd,rz:a.rz};const s=F.sit;return s&&s.pos&&!F.half?{pos:s.pos,dd:s.dd,rz:s.rz}:null}
+function card(o){const {g,F,r,id}=o,ta=T(g.a),th=T(g.h),S0=sit(g,id,F),real=F.rt||F.cs==="espn",open=LVDDO.has(id);
+  const row=(t,n,k)=>{const lose=k==="a"?F.as<F.hs:F.hs<F.as;return `<div class="lbT${lose?" lo":""}">${badge(n)}<b>${esc(t.abbr)}</b>${S0&&S0.pos===k?`<i class="lbPos" role="img" aria-label="has the ball"></i>`:""}<em>${+(k==="a"?F.as:F.hs)}</em></div>`};
+  const clk=F.half?"Half":+F.q>=5?"OT":`Q${F.q} ${real?"":"~"}${F.clk}`;let more="";
+  if(open){const t=document.createElement("template");t.innerHTML=lvDD(g,F,r);const st=t.content.querySelector(".lvsec");const N=[...r.warn,...r.notes].slice(0,4);
+    more=`${st?st.outerHTML:""}<div class="lvsec"><div class="lvst">Projection</div><div class="mxnums"><span><b>Projected final</b>${esc(ta.abbr)} ${Math.round((r.FT-r.M)/2)} · ${esc(th.abbr)} ${Math.round((r.FT+r.M)/2)}</span><span><b>Our pregame line</b>${esc(favTxt(g,g.model))}</span><span><b>Pregame close</b>${esc(favTxt(g,lvBase(g).mk!=null?-lvBase(g).mk:g.mkt))}</span></div>${N.length?`<ul class="lbN">${N.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>`}
+  return `<div class="lbS"><div class="lbSc">${row(ta,g.a,"a")}${row(th,g.h,"h")}</div><div class="lbCk"><b>${esc(clk)}</b>${S0&&S0.dd?`<span>${esc(S0.dd)}</span>${S0.rz?`<span class="lbRz">Red zone</span>`:""}`:""}</div></div>
+   <div class="lbW"><div class="lbWb"><i style="width:${((1-r.pH)*100).toFixed(1)}%"></i><i></i></div><div class="lbWt"><span>${esc(ta.abbr)} ${pct(1-r.pH)}</span><span>Win chance</span><span>${pct(r.pH)} ${esc(th.abbr)}</span></div></div>
+   <div class="lbKs">${market(g,id,r,"sp")}${market(g,id,r,"tt")}</div>
+   ${r.block.length?`<p class="lbB">${esc(r.block[0])}</p>`:""}
+   <details class="lvdd lbD" data-lvdd="${esc(id)}"${open?" open":""}><summary>Stats and projection</summary><div class="lbDb">${more}</div></details>
+   <div class="lbA"><button type="button" class="btn" data-lvpick="${esc(id)}">Change the numbers</button><button type="button" class="btn" data-mxopen="${esc(id)}">Full matchup</button></div>`}
+function status(rt,n){const lu=Math.max(LVFEED&&LVFEED.u?Date.parse(LVFEED.u):0,LVFEED&&LVFEED.lu||0);if(!n)return "";const old=lu&&Date.now()-lu>8*6e4;return `<span class="lbDot${old&&!rt?" old":""}"></span>${rt?"Scores live":"Scores"+(lu?" updated "+mins(lu):"")}${lu?` · lines updated ${mins(lu)}`:" · waiting for live lines"}${old?" <b>(running behind; check your book)</b>":""}`}
+function next(){const N=allGames().filter(g=>!g.done&&g.model!=null&&Date.parse(g.k)>Date.now()-6e5&&!(LVFEED&&LVFEED.g&&LVFEED.g[g.id]&&LVFEED.g[g.id].done)).sort((a,b)=>Date.parse(a.k)-Date.parse(b.k)).slice(0,6);
+  return `<div class="lbE"><b>No games on right now</b><span>Cards appear here at kickoff with the score, fair line and calls.</span></div>${N.length?`<h3 class="lbNh">Next up</h3><div class="lbNx">${N.map(g=>`<button type="button" data-mxopen="${esc(g.id)}">${badge(g.a)}<b>${esc(T(g.a).abbr)}</b><span>@</span>${badge(g.h)}<b>${esc(T(g.h).abbr)}</b><em>${esc(new Date(g.k).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"2-digit"}))} ET</em><small>${esc(g.mkt!=null?favTxt(g,g.mkt):"No line yet")}${g.tot&&(g.tot.cur||g.tot.line)?` · ${hfs(g.tot.cur||g.tot.line)}`:""}</small></button>`).join("")}</div>`:""}`}
+function draw(){const el=$("lvBoard");if(!el||!on())return;espnMerge();const by=new Map(allGames().map(g=>[String(g.id),g])),rows=[];
+  for(const id in LVFEED&&LVFEED.g||{}){const F=LVFEED.g[id],g=by.get(id);if(!g||F.done||F.as==null)continue;const r=lvCalc(g,lvFeedState(F,{qbA:false,qbH:false,wx:false}));rows.push({id,g,F,r,b:Math.min(rk(r.sp&&r.sp.ver.v),rk(r.tt&&r.tt.ver.v))})}
+  rows.sort((a,b)=>a.b-b.b||String(a.g.k).localeCompare(String(b.g.k))||a.id.localeCompare(b.id));
+  if(!$("lbG")){el.innerHTML='<p class="small muted" id="lbSt"></p><div class="controls" id="lbF" role="group" aria-label="Filter live games" hidden></div><div id="lbG"></div>';CARDS.clear();HTML.clear();ORD="";TOP=""}
+  const rt=espnFresh()&&Object.keys(ESPNL.g).length,st=status(rt,rows.length);if($("lbSt").innerHTML!==st)$("lbSt").innerHTML=st;$("lbSt").hidden=!st;
+  const calls=rows.filter(x=>x.b<2),close=rows.filter(x=>Math.abs(x.F.as-x.F.hs)<=8);if(rows.length<4)FIL="all";
+  const top=rows.length<4?"":[["all","All",rows.length],["calls","Calls",calls.length],["close","One score",close.length]].map(([k,n,c])=>`<button type="button" class="btn${FIL===k?" primary":""}" data-lbf="${k}" aria-pressed="${FIL===k}">${n} (${c})</button>`).join("");if(top!==TOP){TOP=top;$("lbF").innerHTML=top;$("lbF").hidden=!top}
+  const G=$("lbG"),show=FIL==="calls"?calls:FIL==="close"?close:rows,cb=$("lvCalcBox");
+  if(!show.length){CARDS.clear();HTML.clear();ORD="";const h=rows.length?`<div class="lbE"><b>${FIL==="calls"?"No calls right now":"No one-score games right now"}</b><span>Most live lines are fair, so calls are rare.</span></div>`:next();if(G.dataset.e!==h){G.dataset.e=h;G.className="";G.innerHTML=h}return}
+  if(G.dataset.e){delete G.dataset.e;G.innerHTML=""}G.className="lbG"+(show.length===1?" one":"");const keep=new Set();
+  for(const x of show){keep.add(x.id);let c=CARDS.get(x.id);if(!c){c=document.createElement("article");c.className="lbC";c.setAttribute("aria-label",x.g.a+" at "+x.g.h);c.style.setProperty("--a",T(x.g.a).c1||"#456");c.style.setProperty("--h",T(x.g.h).c1||"#654");CARDS.set(x.id,c)}
+    const h=card(x);if(HTML.get(x.id)!==h){const sk=x.F.as+"-"+x.F.hs,f=c.contains(document.activeElement)?document.activeElement:null,sel=f&&(f.dataset.lblog?`[data-lblog="${f.dataset.lblog}"]`:f.dataset.lvpick?"[data-lvpick]":f.dataset.mxopen?"[data-mxopen]":f.tagName==="SUMMARY"?"summary":"");c.innerHTML=h;HTML.set(x.id,h);if(sel){const q=c.querySelector(sel);if(q)q.focus({preventScroll:true})}
+      if(c.dataset.sk&&c.dataset.sk!==sk){c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit")}c.dataset.sk=sk}c.classList.toggle("call",x.b===0)}
+  for(const [k,c] of CARDS)if(!keep.has(k)){c.remove();CARDS.delete(k);HTML.delete(k)}
+  const ord=show.map(x=>x.id).join();if(ord!==ORD||G.children.length!==show.length){ORD=ord;show.forEach((x,i)=>{const c=CARDS.get(x.id);if(G.children[i]!==c)G.insertBefore(c,G.children[i]||null)})}}
+/* several feeds can land together: draw once */
+window.renderLiveBoard=renderLiveBoard=function(){if(WAIT||!on())return;WAIT=requestAnimationFrame(()=>{WAIT=null;try{draw()}catch(e){console.log(e)}})};
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("lbD")){const b=d.querySelector(".lbDb");if(d.open&&b&&!b.firstChild)renderLiveBoard()}},true);
+setInterval(()=>{if(!document.hidden&&on())renderLiveBoard()},20e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderLiveBoard()});
+const box=()=>{const b=$("lvCalcBox");if(b)b.open=true};
+$("v-live").addEventListener("click",e=>{const f=e.target.closest("[data-lbf]");if(f){FIL=f.dataset.lbf;draw();const b=document.querySelector(`[data-lbf="${FIL}"]`);if(b)b.focus({preventScroll:true});return}
+  if(e.target.closest("[data-lvpick]"))box();
+  const l=e.target.closest("[data-lblog]");if(l){const [id,t]=l.dataset.lblog.split("|");LV.gid=id;lvState(id).auto=true;$("lvCalc").dataset.gid="";renderLive();const b=document.querySelector(`#lvOut [data-lvlog="${t}"]`);if(b){b.click();l.disabled=true;l.textContent="Logged"}}},true);
+window.LBD={draw};renderLiveBoard()})();
 /* ===== App layer (Dec 22, 2026): My Team home, bracket simulator, share images, Beat Reed for everyone, app menu + install ===== */
 (function(){
 const BR={name:"REED KNAPPER RATINGS",site:"reedknapper.com",handle:"@ReedKnapperCFB",beat:"Beat Reed",c1:"#0f141b",c2:"#1c2330",ac:"#79c0ff",base:"https://reedknapper.com/ratings/"};/*BRAND*/

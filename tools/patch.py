@@ -95,9 +95,9 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
     if LF:
         i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
         aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
-    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()
+    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()+open('/home/claude/gameblocks/lb.css').read()
     BRN='RKR' if p.endswith('reed.html') else 'LFTG'
-    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+aj
+    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+open('/home/claude/gameblocks/lb.js').read()+aj
     # ---- speed (Dec 22): logos drawn ahead of time, pages built only when opened ----
     if '/*LZ*/' not in s:
         LJ=json.load(open('/home/claude/gameblocks/logos.json'))
@@ -277,6 +277,13 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
         s,n=re.subn(r'<div class="tile">(<div class="k">(?:Reed’s )?Leans</div><div class="v">\$\{ln\.length\})',r'<div class="tile leanTile">\1',s);assert n==1,n
         s,n=re.subn(r'(aria-pressed="(?:true|false)">)(Reed’s Picks|Best bets)( &amp; leans| \+ leans)</button>',r'\1\2<span class="lnw">\3</span></button>',s);assert n==2,n
         s,n=re.subn(r'· \$\{L\.filter\(l=>l\.tier==="Lean"\)\.length\} leans ','${isPostWk()?"":`· ${L.filter(l=>l.tier==="Lean").length} leans `}',s);assert n==1,n
+    if 'id="lvCalcBox"' not in s:
+        s,n=re.subn(r'<p class="muted small">(Type in the score, clock and your book\'s live line\..*?)</p>\s*<h2 style="margin-top:6px">Live board</h2>',lambda m:'<p class="muted">Every game in progress: the live line, our fair number and whether the gap is worth a bet.</p>\n    <details class="lbHow"><summary>How the calls work</summary><p class="muted small">A Jump in needs a 60% chance and 4 or more points of value. A Watch is 55% or better. Everything else is a Pass, and most live lines are. The mark on each bar is the 60% line.</p><p class="muted small">'+m.group(1).split('. ',1)[1]+'</p></details>',s,flags=re.S);assert n==1,n
+        R('    <h2>Calculator</h2>\n','    <details id="lvCalcBox"><summary>Live calculator <span>Try your own score, clock or line</span></summary><div class="lbCb">\n')
+        R('    <div id="lvPlan"></div>\n','    <div id="lvPlan"></div>\n    </div></details>\n')
+        R('setTimeout(()=>{try{renderLive();$("lvCalc").scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}},150)','setTimeout(()=>{try{renderLive();const c_=document.querySelector(`.lbD[data-lvdd="${LV.gid}"]`);(c_?c_.closest(".lbC"):$("lvBoard")).scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}},250)')
+        R('async function lvWrite(){if(!DB)','async function lvWrite(){if(PUB){lvMsg("Saved on this device.");LVT=null;return}if(!DB)')
+        R("Clock is estimated; fix it if it's off.`}",'${F.rt||F.cs==="espn"?"":"Clock is estimated; fix it if it\'s off."}`}')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
