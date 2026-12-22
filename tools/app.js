@@ -15,7 +15,7 @@ async function copy(x){try{await navigator.clipboard.writeText(x);return true}ca
 /* ================= My Team home ================= */
 let MT=LS.get("rk_myteam",null),picking=false;
 const nameList=()=>RT().map(r=>r[1]).slice().sort();
-const lg=n=>smLogo(logoURL(n,false));
+const lg=n=>lg3(n)||smLogo(logoURL(n,false));
 const stripes='<div class="fxF" aria-hidden="true"><i></i></div>';let HOT=null,heroGo=false;
 function setTeam(t){const x=T(t);FX.wipe(x.c1,lum(x.c2)>.85&&lum(x.c1)>.7?"#0b0f14":x.c2,lg(t),()=>setTeam0(t))}
 function setTeam0(t){heroGo=true;MT=t;picking=false;LS.set("rk_myteam",t);try{localStorage.setItem("lftg_team",t);TM=t;D2T=t}catch(e){}HS="";home();scrollTo(0,0)}
