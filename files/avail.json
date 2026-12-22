@@ -1,0 +1,432 @@
+{
+"u": "2026-12-22T17:30:00Z",
+"staff": {
+"Toledo": [
+{
+"r": "OC",
+"n": "Cris Reisert",
+"w": "left for Georgia Tech",
+"b": "Assistant QB coach Kyle Ohradzansky calls plays",
+"s": "CBS Sports",
+"url": "https://www.cbssports.com/betting/news/toledo-vs-georgia-southern-cure-bowl-picks-one-7-game-winning-streak-between-league-champions-to-end-tuesday/"
+}
+],
+"Arizona State": [
+{
+"r": "OC",
+"n": "Marcus Arroyo",
+"w": "fired",
+"b": "Play-calling by committee; Sean Brophy hired for 2027",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Louisiana": [
+{
+"r": "DC",
+"n": "Jim Salgado",
+"w": "hired by Temple",
+"b": "Reported to be coaching the bowl",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+}
+],
+"Jacksonville State": [
+{
+"r": "DC",
+"n": "Brian Williams",
+"w": "hired by Memphis",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"UTSA": [
+{
+"r": "HC",
+"n": "Jeff Traylor",
+"w": "left for Baylor",
+"b": "DC Jess Loepp is interim head coach",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+},
+{
+"r": "OC",
+"n": "Rick Bowie",
+"w": "hired by Marshall",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Air Force": [
+{
+"r": "OC",
+"n": "Mike Thiessen",
+"w": "hired by San José State",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Stanford": [
+{
+"r": "DC",
+"n": "Kris Richard",
+"w": "fired",
+"b": "Andy Thompson and Kodi Whitfield share the job",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Oregon State": [
+{
+"r": "OC",
+"n": "Mitch Dahlen",
+"w": "hired by Miami",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"New Mexico": [
+{
+"r": "HC",
+"n": "Jason Eck",
+"w": "left for TCU",
+"b": "DC Spence Nowinsky is interim head coach",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+},
+{
+"r": "OC",
+"n": "Luke Schleusner",
+"w": "left for Minnesota",
+"b": "TE coach Zach Lujan calls plays",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+}
+],
+"Northwestern": [
+{
+"r": "OC",
+"n": "Chip Kelly",
+"w": "hired by Oregon",
+"b": "QB coach Jerry Neuheisel promoted to OC",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Pittsburgh": [
+{
+"r": "DC",
+"n": "Cory Sanders",
+"w": "hired by Arkansas",
+"b": "LB coach Joe Bowen promoted to DC",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"North Carolina": [
+{
+"r": "OC",
+"n": "Bobby Petrino",
+"w": "hired as UTEP head coach",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Marshall": [
+{
+"r": "OC",
+"n": "Rod Smith",
+"w": "fired",
+"b": "TE coach Gunter Brewer is interim OC",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Minnesota": [
+{
+"r": "OC",
+"n": "Greg Harbaugh Jr.",
+"w": "fired",
+"b": "Interim play-caller Eric Koehler has also left; bowl play-caller not named",
+"s": "Star Tribune",
+"url": "https://www.startribune.com/minnesota-gophers-ucf-football-cactus-bowl-prediction-odds-tv-channel-pj-fleck-drake-lindsey/601939309"
+}
+],
+"Army": [
+{
+"r": "OC",
+"n": "Cody Worley",
+"w": "hired as Furman head coach",
+"b": "Expected to coach the bowl",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Virginia Tech": [
+{
+"r": "DC",
+"n": "Brent Pry",
+"w": "fired",
+"b": "Safeties coach Anthony Midget calls the defense",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+}
+],
+"East Carolina": [
+{
+"r": "OC",
+"n": "Jordan Davis",
+"w": "fired",
+"b": "TE coach Hunter MacKay calls plays",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+},
+{
+"r": "DC",
+"n": "Jordan Hankins",
+"w": "hired by Georgia Tech",
+"b": "Head coach Blake Harrell calls the defense",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Oklahoma State": [
+{
+"r": "OC",
+"n": "Sean Brophy",
+"w": "left for Arizona State",
+"b": "Head coach Eric Morris calls plays, as he has all season",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Houston": [
+{
+"r": "OC",
+"n": "Slade Nagle",
+"w": "hired by Florida State",
+"b": "QB coach Shawn Bell promoted to OC",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Oregon": [
+{
+"r": "OC",
+"n": "Drew Mehringer",
+"w": "fired",
+"b": "Jay Johnson has been interim since October",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Nebraska": [
+{
+"r": "OC",
+"n": "Dana Holgorsen",
+"w": "fired",
+"b": "QB coach Glenn Thomas is interim OC",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"USC": [
+{
+"r": "OC",
+"n": "Luke Huard",
+"w": "hired by Purdue",
+"b": "Head coach Lincoln Riley calls plays",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Ole Miss": [
+{
+"r": "OC",
+"n": "John David Baker",
+"w": "hired by Baylor",
+"b": "Calling plays in the bowl before he leaves",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+}
+],
+"Baylor": [
+{
+"r": "HC",
+"n": "Dave Aranda",
+"w": "fired in October",
+"b": "DC Joe Klanderman is interim head coach",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+},
+{
+"r": "OC",
+"n": "Jake Spavital",
+"w": "hired by Arkansas",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Missouri": [
+{
+"r": "OC",
+"n": "Chip Lindsey",
+"w": "hired as ULM head coach",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Wake Forest": [
+{
+"r": "HC",
+"n": "Jake Dickert",
+"w": "left for Michigan",
+"b": "Justin Kramer is interim head coach",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Oklahoma": [
+{
+"r": "OC",
+"n": "Ben Arbuckle",
+"w": "fired in season",
+"b": "Jason Witten has run the offense since Week 10",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Memphis": [
+{
+"r": "DC",
+"n": "Lance Guidry",
+"w": "fired",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+],
+"Louisiana Tech": [
+{
+"r": "HC",
+"n": "Sonny Cumbie",
+"w": "left for New Mexico",
+"b": "Dan Sharp is interim head coach",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+}
+],
+"LSU": [
+{
+"r": "OC",
+"n": "Charlie Weis Jr.",
+"w": "hired by Alabama",
+"b": "TE coach Joe Cox calls plays",
+"s": "Sports Betting Dime",
+"url": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+},
+{
+"r": "DC",
+"n": "Blake Baker",
+"w": "hired by Ohio State",
+"b": "Bowl play-caller not named",
+"s": "Covers",
+"url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+}
+]
+},
+"qb": {
+"Toledo": {
+"n": [
+"Khamoni Robinson",
+"Walter Moses"
+],
+"k": "split",
+"note": "Robinson and Moses will split time",
+"s": "Toledo Blade",
+"url": "https://www.toledoblade.com/sports/ut/2026/12/22/cure-bowl-gameday-preview-toledo-football-vs-georgia-southern/stories/20261221007"
+},
+"Jacksonville State": {
+"n": [
+"Jack Moran",
+"Kadyn Palmer"
+],
+"k": "named",
+"note": "Moran starts",
+"s": "Last Word on Sports",
+"url": "https://lastwordonsports.com/collegefootball/2026/12/22/new-orleans-bowl-preview"
+},
+"Minnesota": {
+"n": [
+"Max Shikenjanski",
+"Brady Palmer"
+],
+"k": "likely",
+"note": "Shikenjanski likely; not announced",
+"s": "Star Tribune",
+"url": "https://www.startribune.com/minnesota-gophers-ucf-football-cactus-bowl-prediction-odds-tv-channel-pj-fleck-drake-lindsey/601939309"
+},
+"Oklahoma State": {
+"n": [
+"Broderick Vehrs"
+],
+"k": "named",
+"note": "Vehrs starts",
+"s": "Yahoo Sports",
+"url": "https://sports.yahoo.com/college-football/articles/oklahoma-state-football-pop-tarts-111535909.html"
+},
+"Louisville": {
+"n": [
+"Davin Wydner",
+"Briggs Cherry"
+],
+"k": "open",
+"note": "Starter not named; Wydner or Cherry",
+"s": "Yahoo Sports",
+"url": "https://sports.yahoo.com/college-football/articles/auburn-preparing-louisville-uncertainty-qb-110138054.html"
+},
+"Baylor": {
+"n": [
+"Nate Bennett"
+],
+"k": "likely",
+"note": "Bennett expected to start",
+"s": "Action Network",
+"url": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates"
+},
+"Missouri": {
+"n": [
+"Matt Zollers"
+],
+"k": "named",
+"note": "Zollers starts",
+"s": "Yahoo Sports",
+"url": "https://sports.yahoo.com/college-football/articles/missouri-football-quarterback-plans-texas-180110827.html"
+},
+"Memphis": {
+"n": [
+"Air Noland"
+],
+"k": "likely",
+"note": "Noland expected to start",
+"s": "Yahoo Sports",
+"url": "https://sports.yahoo.com/college-football/articles/memphis-football-first-responders-bowl-171946690.html"
+},
+"Louisiana Tech": {
+"n": [
+"Jackson Bradley"
+],
+"k": "likely",
+"note": "Bradley expected to start",
+"s": "VegasOdds",
+"url": "https://www.vegasodds.com/ncaaf/picks/first-responder-bowl/"
+}
+}
+}
