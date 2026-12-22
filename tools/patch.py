@@ -284,6 +284,14 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
         R('setTimeout(()=>{try{renderLive();$("lvCalc").scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}},150)','setTimeout(()=>{try{renderLive();const c_=document.querySelector(`.lbD[data-lvdd="${LV.gid}"]`);(c_?c_.closest(".lbC"):$("lvBoard")).scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}},250)')
         R('async function lvWrite(){if(!DB)','async function lvWrite(){if(PUB){lvMsg("Saved on this device.");LVT=null;return}if(!DB)')
         R("Clock is estimated; fix it if it's off.`}",'${F.rt||F.cs==="espn"?"":"Clock is estimated; fix it if it\'s off."}`}')
+    if '/*TTOFF*/' not in s:
+        # Reed, Dec 22: no calls on live totals
+        R('if(out.tt)out.tt.ver=verdict(out.tt,LV2.ttE,LV2.ttP,LV2.noOver&&out.tt.side==="o");','if(out.tt)out.tt.ver=/*TTOFF*/{v:"No call",why:"We don\'t make calls on live totals. The fair number is here to compare with your book."};')
+        s,n=re.subn(r'thresholds: 60% and 4 pts on sides and unders; overs are watch-only\.','thresholds: 60% and 4 points on spreads. Totals calls stopped on Dec 22; earlier ones stay in the record.',s);assert n==1,n
+        s,n=re.subn(r'A Jump in needs a 60% chance and 4 or more points of value\.','Calls are for spreads only. A Jump in needs a 60% chance and 4 or more points of value.',s);assert n==1,n
+        s,n=re.subn(r'; totals have a long upper tail, so overs are watch-only\)',')',s);assert n==1,n
+        s,n=re.subn(r'leave value on the under\.":"; a slow start doesn\'t make the over a bet by itself: overs are watch-only\."',r'often come back down.":"; a slow start doesn\'t make the over a bet by itself."',s);assert n==1,n
+        R('ESPNBOX[gid]={u:Date.now(),tm,pl}}','ESPNBOX[gid]={u:Date.now(),tm,pl,dr:window.LBD?LBD.parse(j,g,R):null}}')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
