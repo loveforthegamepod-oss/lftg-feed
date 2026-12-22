@@ -257,6 +257,26 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
             R("chance to win outright on the LFTG line (50% market + 50% index, σ 15.5; 13 from Week 12 on, when favorites have proven safer).","chance to win outright on the LFTG line, a blend of the market and the index (half and half in the regular season, 80% market in bowls and the CFP).")
         R('<span><b>Index</b>${u.idx.toFixed(0)}%</span>','<span><b>${isPS(g)?"Our chance":"Index"}</b>${u.idx.toFixed(0)}%</span>')
         R('(m.method||[]).map(x=>`<details','(m.method||[]).concat([{h:"Win chances in bowls and the playoff",p:"In bowls and the CFP, win chances and projected scores use 80% of the current betting line and 20% of our own line. In the regular season it is half and half, using the opening line. We checked 214 bowl and playoff games from 2021 to 2025: opt-outs, transfers and coaching moves show up in the betting line faster than in season-long ratings, and the 80/20 mix was closer to the final margin in all five seasons. Our own line is still shown on every game."}]).map(x=>`<details')
+    if '/*NL*/' not in s:
+        # Reed, Dec 22: no leans in bowls and the CFP
+        R('return G.map(upsFill)}\nfunction games(){return curWeekGames()}','return G.map(upsFill).map(psNoLean)}\nfunction games(){return curWeekGames()}\n/*NL*/function psNoLean(g){if(!(g.ps||g.bowl)||g.done||!(Date.parse(g.k)>=Date.parse("2026-12-22T18:00:00Z")))return g;const p=x=>x==="Lean"||x==="Best Bet",t=g.tot;if(!p(g.tier)&&!(t&&p(t.tier)))return g;return Object.assign({},g,p(g.tier)?{tier:"Pass",note:String(g.note||"").replace(/Was a best bet; moved to Lean because .*?flipped a power-conference favorite to underdog\\. ?/,"").replace(/ ?Bowl\\/CFP game: no official best bets.*?Shown as a lean\\./,"").trim()}:{},t&&p(t.tier)?{tot:Object.assign({},t,{tier:"Pass",note:""})}:{})}')
+        R('function renderBets(){const G=games().filter(isLive);const m=S.meta||{};','function renderBets(){const G=games().filter(isLive);const m=S.meta||{};document.body.classList.toggle("psn",+m.week>=POSTW);')
+        import re as _re
+        n=len(_re.findall(r'<h2>[^<]*Leans</h2>\n    <div class="cards" id="leanCards">',s));assert n==1,n
+        s=_re.sub(r'<h2>([^<]*Leans)</h2>\n    <div class="cards" id="leanCards">',r'<h2 id="leanH">\1</h2>\n    <div class="cards" id="leanCards">',s)
+        R('<h2>Team totals <span','<h2 id="ttH">Team totals <span')
+        n=len(_re.findall(r'<div class="tile"><div class="k">[^<]*Leans</div><div class="v">\$\{lean\.length\}',s));assert n==1,n
+        s=_re.sub(r'<div class="tile">(<div class="k">[^<]*Leans</div><div class="v">\$\{lean\.length\})',r'<div class="tile" id="leanTile">\1',s)
+        R(', and edges show as leans. See the','. See the')
+        R('(bowls went 24-26 in testing, and teams change a lot with opt-outs and coaching moves)','(our edges have not held up in bowls, where teams change a lot with opt-outs and coaching moves)')
+        R('const still=oline!=null&&line>=oline-.01;const tier=side==="Under"','const still=oline!=null&&line>=oline-.01;const tier=isPS(g)?null:side==="Under"')
+        R('In bowl season there are no official picks, so the side and total come from the leans, and a second prop fills in when there is no total.','In bowl season there are no picks or leans, so this one comes back next season.')
+    s=s.replace('function psNoLean(g){if(!isPS(g)||g.done)return g;','function psNoLean(g){if(!(g.ps||g.bowl)||g.done||!(Date.parse(g.k)>=Date.parse("2026-12-22T18:00:00Z")))return g;')
+    if '/*NL2*/' not in s:
+        R('.reverse().filter(e=>ID[e[1]]).slice(0,30);','.reverse().filter(e=>ID[e[1]]&&!/*NL2*/(ID[e[1]].ps||ID[e[1]].bowl)).slice(0,30);')
+        s,n=re.subn(r'<div class="tile">(<div class="k">(?:Reed’s )?Leans</div><div class="v">\$\{ln\.length\})',r'<div class="tile leanTile">\1',s);assert n==1,n
+        s,n=re.subn(r'(aria-pressed="(?:true|false)">)(Reed’s Picks|Best bets)( &amp; leans| \+ leans)</button>',r'\1\2<span class="lnw">\3</span></button>',s);assert n==2,n
+        s,n=re.subn(r'· \$\{L\.filter\(l=>l\.tier==="Lean"\)\.length\} leans ','${isPostWk()?"":`· ${L.filter(l=>l.tier==="Lean").length} leans `}',s);assert n==1,n
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
