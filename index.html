@@ -691,7 +691,7 @@ body.gsim #gfxPrev,body.gsim #gfxSave,body.gsim #gfxEdit,body.gsim #pgBar,body.g
     <p class="muted small">Underdogs of 7+ points. <b>Vegas</b> is the market's chance of an outright upset (well calibrated). <b>Index</b> is the LFTG Performance Index's chance; the gap is the upset case. 🚨 Upset Alert = power-conference dog the index gives 40%+ (2021–26: 17-22 outright, +52% on the moneyline in a small sample). Alerts are tracked separately from best bets.</p>
     <div class="cards" id="upCards"></div>
     <h2>Double-digit upset alerts</h2>
-    <p class="muted small">Every underdog getting 10+ points, ranked by its chance to cover. Cover chance uses the LFTG line (50% market + 50% index, the blend that predicted margins best in testing; σ 15.5). 🚨 Alert = 55%+ to cover: 93-58 (61.6%) against the spread at the opener in 2021–26. Tracked against the spread, separate from best bets.</p>
+    <p class="muted small">Every underdog getting 10+ points, ranked by its chance to cover. Cover chance uses the LFTG line, a blend of the market and the index: half and half in the regular season, 80% market in bowls and the CFP. Those mixes predicted margins best in testing. 🚨 Alert = 55%+ to cover: 93-58 (61.6%) against the spread at the opener in 2021–26. Tracked against the spread, separate from best bets.</p>
     <div class="tiles" id="ddTiles"></div>
     <div class="cards" id="ddCards"></div>
     <h2 class="own exp">Export for Pypeline</h2>
@@ -880,7 +880,7 @@ body.gsim #gfxPrev,body.gsim #gfxSave,body.gsim #gfxEdit,body.gsim #pgBar,body.g
   <section class="view" id="v-meter">
     <div class="controls" role="group" aria-label="Bets views"><a class="btn" href="#bets">Best bets</a><a class="btn" href="#parlays">Parlays</a><a class="btn" href="#props">Player props</a><a class="btn" href="#propparlays">Prop parlays</a><a class="btn" href="#pickem">Beat the Model</a><a class="btn" href="#live">Live</a><a class="btn" href="#totals">Totals</a><a class="btn" href="#windows">By window</a><a class="btn primary" href="#meter">Upset Meter</a><a class="btn" href="#lines">Line movement</a></div>
     <div class="mtHead"><h1 id="mtTitle">Upset Alert Meter 🚨</h1><span class="mtFrom" id="mtFrom" hidden></span><span class="mtStat" id="mtStat"></span></div>
-    <p class="muted small">Every game on the board, placed by the underdog's chance to win outright on the LFTG line (50% market + 50% index, σ 15.5; 13 from Week 12 on, when favorites have proven safer). It rebuilds itself from each new week's board. <span class="own">Drag any team block to a different row or a different spot in a row, like a tier list (works with a mouse or a finger). Tapping a block opens a quick tier menu. Your moves and order save for that week only, and the graphic uses your order. </span>Near coin flips land in the top row, since either side can win; a game with no betting line yet is placed on the index line.</p>
+    <p class="muted small">Every game on the board, placed by the underdog's chance to win outright on the LFTG line, a blend of the market and the index (half and half in the regular season, 80% market in bowls and the CFP). It rebuilds itself from each new week's board. <span class="own">Drag any team block to a different row or a different spot in a row, like a tier list (works with a mouse or a finger). Tapping a block opens a quick tier menu. Your moves and order save for that week only, and the graphic uses your order. </span>Near coin flips land in the top row, since either side can win; a game with no betting line yet is placed on the index line.</p>
     <div class="controls" role="group" aria-label="Meter options"><label class="small" for="mtF">Favorites</label><select id="mtF"><option value="all">All games</option><option value="cfp">CFP Top 25 favorites</option><option value="p4">Power-conference favorites</option></select><label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="mtDone"> Show finished games</label><button class="btn" id="mtReset" type="button">Reset to the model</button><a class="btn" href="#graphics" id="mtGfx">Make the graphic</a></div>
     <div class="mtBoard" id="mtBoard"></div>
     <div id="mtPop" class="mtPop" hidden></div>
@@ -1259,7 +1259,7 @@ let AGC=null;function allGames(){if(AGC&&AGC[0]===S.games&&AGC[1]===S.board)retu
 /* bowl and playoff games arrive with no upset numbers: work them out with the same formula the weekly pipeline uses.
    No "Alert" tier here, because the postseason has no official picks. Finished games are left alone. */
 function upsFill(g){try{if(g.ups||g.done||!(g.ps||g.bowl)||g.mkt==null||g.model==null||Math.abs(+g.mkt)<7)return g;
-  const aw=+g.mkt<0,dog=aw?g.a:g.h,fav=aw?g.h:g.a,sp=Math.abs(+g.mkt),dm=(aw?1:-1)*(+g.model),r1=x=>Math.round(x*10)/10;const idx=r1(nPhi(dm/16)*100),vegas=r1(nPhi(-sp/14.75)*100);const why=[];
+  const aw=+g.mkt<0,dog=aw?g.a:g.h,fav=aw?g.h:g.a,sp=Math.abs(+g.mkt),dm=(aw?1:-1)*(+g.model),r1=x=>Math.round(x*10)/10;/* chance shown = the site projection: on its own the index overrates big underdogs (said 38%, hit 29% on 144 games since 2021) */const idx=r1((isPS(g)?nPhi((aw?1:-1)*projH(g)/15):nPhi(dm/16))*100),vegas=r1(nPhi(-sp/14.75)*100);const why=[];
   if(dm+sp>=3)why.push(dm>0?`Index makes ${dog} a ${r1(dm)}-pt favorite, not a ${sp}-pt dog`:`Index makes ${dog} a ${r1(-dm)}-pt dog, not ${sp}`);
   if(g.as&&g.hs){for(const x of snMis(g)){if(why.length>=3)break;if(x.or==null||x.dr==null)continue;if(x.o===dog&&x.gap>=30)why.push(`${dog}'s ${x.on.toLowerCase()} (#${x.or}) vs ${fav}'s ${x.dn.toLowerCase()} (#${x.dr})`);else if(x.d===dog&&x.gap<=-30)why.push(`${dog}'s ${x.dn.toLowerCase()} (#${x.dr}) vs ${fav}'s ${x.on.toLowerCase()} (#${x.or})`)}
     const dt=(aw?g.as:g.hs)[11],ft=(aw?g.hs:g.as)[11];if(why.length<3&&dt&&ft&&ft-dt>5)why.push(`${dog} has the more talented roster (#${dt} vs #${ft})`)}
@@ -1305,7 +1305,7 @@ function renderBets(){const G=games().filter(isLive);const m=S.meta||{};
   const bb=G.filter(g=>g.tier==="Best Bet"),lean=G.filter(g=>g.tier==="Lean"),tb=G.filter(g=>g.tot&&g.tot.tier==="Best Bet");
   const nlm=bb.filter(g=>g.lm).length+tb.filter(g=>g.tot.lm).length;const rec=(S.tracker&&S.tracker.summary)||{};
   $("tiles").innerHTML=`<div class="tile"><div class="k">Best bets</div><div class="v">${bb.length+tb.length}</div><div class="s">${bb.length} spreads · ${tb.length} totals${nlm?" · "+nlm+" after line move":""}</div></div>
-   <div class="tile"><div class="k">Leans</div><div class="v">${lean.length}</div><div class="s">Edge 4–5, not bets</div></div>
+   <div class="tile"><div class="k">Leans</div><div class="v">${lean.length}</div><div class="s">Smaller edges, not bets</div></div>
    <div class="tile"><div class="k">Live record</div><div class="v">${esc(rec.record??"0-0")}</div><div class="s">${esc(rec.note??"Graded after each game")}</div></div>
    <div class="tile"><div class="k">Backtest, all rules</div><div class="v">${esc(m.combined??"55.6%")}</div><div class="s">${esc(m.combinedNote??"")}</div></div>`;
   const ord=(x,y)=>(x.lm?1:0)-(y.lm?1:0);
@@ -1333,10 +1333,10 @@ function upsetList(withRadar){const G=games().filter(g=>g.ups&&isLive(g));const 
 function upCard(g){const u=g.ups,t=T(u.dog);return `<article class="card" data-gid="${esc(g.id||g.a+"|"+g.h)}"><div class="stripe" style="background:${t.c1}"></div>
   <div class="matchrow">${badge(u.dog)}<span class="vs">vs</span>${badge(u.fav)}<span class="meta" style="margin-left:4px">${esc(g.a)} @ ${esc(g.h)}</span></div>
   <div class="top"><div><div class="bet">${esc(u.dog)} +${u.spread}${u.ml?` <span class="meta">ML +${u.ml}</span>`:""}</div><div class="meta">${kick(g.k)} · vs ${esc(u.fav)}</div></div><div>${upTag(u.tier)}</div></div>
-  <div class="nums"><span><b>Index</b>${u.idx.toFixed(0)}%</span><span><b>Vegas</b>${u.vegas.toFixed(0)}%</span><span><b>Gap</b>${u.gap>0?"+":""}${u.gap.toFixed(0)}</span><span><b>Index line</b>${esc(favTxt(g,g.model))}</span></div>
+  <div class="nums"><span><b>${isPS(g)?"Our chance":"Index"}</b>${u.idx.toFixed(0)}%</span><span><b>Vegas</b>${u.vegas.toFixed(0)}%</span><span><b>Gap</b>${u.gap>0?"+":""}${u.gap.toFixed(0)}</span><span><b>Index line</b>${esc(favTxt(g,g.model))}</span></div>
   ${(u.why||[]).length?`<ul class="why">${u.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}</article>`}
 function ddLine(g,P){if(Math.abs(P)<0.25)return "PK";const fav=P<0?g.h:g.a;const v=Math.round(Math.abs(P)*2)/2;const nm=fav.length<=14?fav:(T(fav).abbr||fav);return nm+" −"+(v%1?v.toFixed(1):v)}
-function ddList(onlyAlerts){const L=games().filter(g=>isLive(g)&&g.mkt!=null&&Math.abs(+g.mkt)>=10&&g.model!=null).map(g=>{const ln=+g.mkt,dogHome=ln>0,sp=Math.abs(ln);const P=0.5*ln+0.5*(+g.model);const dm=dogHome?-P:P;const p=nPhi((dm+sp)/15.5);return {g,dog:dogHome?g.h:g.a,fav:dogHome?g.a:g.h,spread:sp,p,P,alert:p>=.55}}).sort((a,b)=>b.p-a.p);return onlyAlerts?L.filter(x=>x.alert):L}
+function ddList(onlyAlerts){const L=games().filter(g=>isLive(g)&&g.mkt!=null&&Math.abs(+g.mkt)>=10&&g.model!=null).map(g=>{const ln=+g.mkt,dogHome=ln>0,sp=Math.abs(ln);const P=isPS(g)?projH(g):0.5*ln+0.5*(+g.model);const dm=dogHome?-P:P;const p=nPhi((dm+sp)/15.5);return {g,dog:dogHome?g.h:g.a,fav:dogHome?g.a:g.h,spread:sp,p,P,alert:p>=.55}}).sort((a,b)=>b.p-a.p);return onlyAlerts?L.filter(x=>x.alert):L}
 
 /* ===== Upset Alert Meter: every open game, tiered by the underdog's outright chance on the LFTG line ===== */
 const MT=[{k:"UPSET INCOMING",e:"🚨",c:"#f08a8a",min:.40},{k:"EXTREME DANGER",e:"😳",c:"#f6c08c",min:.32},{k:"DON'T SLEEP",e:"😴",c:"#f9dc8c",min:.24},{k:"SLIGHTLY NERVOUS",e:"⚠️",c:"#fbf68a",min:.16},{k:"SHOULD HANDLE BUSINESS",e:"🙏",c:"#cdfb8a",min:.07},{k:"ABSOLUTE LOCK",e:"🔐",c:"#a3f78a",min:0}];
@@ -1344,7 +1344,7 @@ const MTP4=new Set(["SEC","Big Ten","Big 12","ACC"]);const mtDat=s=>s&&(typeof s
 function mtKey(g){return String(g.id||g.a+"|"+g.h)}
 function mtItem(g){const hasM=g.mkt!=null&&g.mkt!==""&&!isNaN(+g.mkt)&&+g.mkt!==0,hasI=g.model!=null&&g.model!==""&&!isNaN(+g.model);
   if(!hasM&&!hasI){/* no line at all: only possible vs an FCS opponent, which is a lock */const fa=S.teams&&S.teams[g.a],fh=S.teams&&S.teams[g.h];if(!S.teams||!!fa===!!fh)return null;const fav=fa?g.a:g.h;return {g,id:mtKey(g),fav,dog:fav===g.a?g.h:g.a,spread:0,u:.02,auto:MT.length-1,r:null,live:isLive(g),nl:1}}
-  const ln=hasM?+g.mkt:+g.model;const awayFav=ln>0||(ln===0&&hasI&&+g.model>0);const P=hasM&&hasI?0.5*(+g.mkt)+0.5*(+g.model):ln;const fm=awayFav?P:-P;const u=1-nPhi(fm/wpSig(g));
+  const ln=hasM?+g.mkt:+g.model;const awayFav=ln>0||(ln===0&&hasI&&+g.model>0);const P=isPS(g)?projH(g):hasM&&hasI?0.5*(+g.mkt)+0.5*(+g.model):ln;const fm=awayFav?P:-P;const u=1-nPhi(fm/wpSig(g));
   const fav=awayFav?g.a:g.h,dog=awayFav?g.h:g.a;let t=MT.findIndex(x=>u>=x.min);if(t<0)t=MT.length-1;let r=null;const f=g.final;if(g.done&&f&&f.ap!=null&&f.hp!=null){const fp=awayFav?+f.ap:+f.hp,dp=awayFav?+f.hp:+f.ap;r=dp>fp?"U":"H"}
   return {g,id:mtKey(g),fav,dog,spread:Math.abs(ln),u,auto:t,r,live:isLive(g)}}
 function mtTop25(){const L=PLM&&PLM.lists&&PLM.lists.cfp&&PLM.lists.cfp.slots;if(L&&L.filter(Boolean).length>=20)return new Set(L.filter(Boolean));return new Set(((S.ratings&&S.ratings.rows)||[]).slice().sort((a,b)=>a[0]-b[0]).slice(0,25).map(r=>r[1]))}
@@ -1684,7 +1684,7 @@ function renderBoard(){try{wkNavSync()}catch(e){}if(BW!=null&&BW!==curWk()){rend
   $("boardList").innerHTML=rows.map(({g,kind})=>{const dy=dayOf(g.k),sl=slotOf(g.k);let hd="";if(dy!==lastDay){hd+=`<div class="bdDay">${esc(dy)}</div>`;lastDay=dy;lastSlot=null}if(sl&&sl!==lastSlot){hd+=`<div class="bdSlot">${esc(sl)}</div>`;lastSlot=sl}return hd+(g.bowl&&kind!=="t"?`<div class="bdBowl">${esc(g.bowl)}</div>`:"")+bdRow(g,kind)}).join("")||`<div class="status">No games match.</div>`;
 }
 function bdRow(g,kind){{const ico=`<span class="ico">${badge(g.a)}${badge(g.h)}</span>`;
-    if(kind==="u"){const u=g.ups;return `<button class="row" data-id="${esc(g.id||g.a+"|"+g.h)}">${ico}<span class="m">${esc(u.dog)} +${u.spread}</span><span class="r">index ${u.idx.toFixed(0)}%</span><span class="meta">${rivTag(g.a,g.h)}${rivOf(g.a,g.h)?" ":""}vs ${esc(u.fav)} · Vegas ${u.vegas.toFixed(0)}% · ${kick(g.k)}</span><span>${upTag(u.tier)}</span></button>`}
+    if(kind==="u"){const u=g.ups;return `<button class="row" data-id="${esc(g.id||g.a+"|"+g.h)}">${ico}<span class="m">${esc(u.dog)} +${u.spread}</span><span class="r">us ${u.idx.toFixed(0)}%</span><span class="meta">${rivTag(g.a,g.h)}${rivOf(g.a,g.h)?" ":""}vs ${esc(u.fav)} · Vegas ${u.vegas.toFixed(0)}% · ${kick(g.k)}</span><span>${upTag(u.tier)}</span></button>`}
     if(kind==="f"){const f=g.final||{};return `<button class="row" data-id="${esc(g.id||g.a+"|"+g.h)}">${ico}<span class="m">${esc(g.a)} <span class="score">${f.ap??""}</span> @ ${esc(g.h)} <span class="score">${f.hp??""}</span></span><span class="r"><span class="pill p-final">Final</span></span><span class="meta">${rivTag(g.a,g.h)}${rivOf(g.a,g.h)?" ":""}Index: ${esc(favTxt(g,g.model))} · Market: ${esc(favTxt(g,g.mkt))}</span><span></span></button>`}
     const t=kind==="s"?g.tier:g.tot.tier;const bet=kind==="s"?`${esc(g.pick)} ${ln(g.line)}`:`${esc(g.tot.side)} ${g.tot.line}`;const e=kind==="s"?g.edge:g.tot.edge;
     return `<button class="row" data-id="${esc(g.id||g.a+"|"+g.h)}">${ico}<span class="m">${bet}</span><span class="r">edge ${(+e).toFixed(1)}</span><span class="meta">${rivTag(g.a,g.h)}${rivOf(g.a,g.h)?" ":""}${esc(g.a)} @ ${esc(g.h)} · ${liveTag(g)||kick(g.k)}</span><span>${pill(t)}${(kind==="s"?g.lm:g.tot.lm)?'<span class="lm">after line move</span>':""}${confPill(confOf(g,kind==="s"?"spread":"total"))}</span></button>`}}
@@ -1747,11 +1747,12 @@ function projOf(t){const r=projRows().find(x=>x.t===t);return r||null}
 function snScore(g){if(g.done)return -1;const ar=g.as[0],hr=g.hs[0];let s=0;s+=Math.max(0,60-Math.min(ar,hr))+Math.max(0,40-Math.max(ar,hr));if(g.tier==="Best Bet")s+=40;if(g.tot&&g.tot.tier==="Best Bet")s+=25;if(g.ups&&g.ups.tier)s+=g.ups.tier==="Alert"?45:25;const pa=projOf(g.a),ph=projOf(g.h);const st=Math.max(pa?pa.cfp:0,ph?ph.cfp:0);if(st>=10&&st<=95)s+=30;if(pa&&ph&&pa.cfp>=10&&ph.cfp>=10)s+=30;if(g.mkt!=null&&Math.abs(g.mkt)<=7)s+=15;return s}
 function snMis(g){const L=[];for(const [on,oi,dn,di] of UN){for(const [o,d,os,ds] of [[g.a,g.h,g.as,g.hs],[g.h,g.a,g.hs,g.as]]){const gap=ds[di]-os[oi];L.push({o,d,on,dn,or:os[oi],dr:ds[di],gap})}}return L.sort((x,y)=>Math.abs(y.gap)-Math.abs(x.gap))}
 /* v3.0 public projection: 80% opening line + 20% index (most accurate margin forecast in 2021-26); raw index stays for betting edges */
-function projH(g){if(!g)return 0;const L=g.open!=null?+g.open:(g.mkt!=null?+g.mkt:null);const m=+(g.model||0);return L==null||isNaN(L)?m:0.5*L+0.5*m}
+/*PS8*/function isPS(g){return !!g&&!!(g.ps||g.bowl)&&g.mkt!=null&&g.model!=null&&Date.parse(g.k)>=Date.parse("2026-12-22T21:00:00Z")}
+function projH(g){if(!g)return 0;if(isPS(g))return 0.8*+g.mkt+0.2*+g.model;const L=g.open!=null?+g.open:(g.mkt!=null?+g.mkt:null);const m=+(g.model||0);return L==null||isNaN(L)?m:0.5*L+0.5*m}
 /* Model ATS pick + cover chance: the LFTG line (50% market + 50% index, σ 15.5) against the market spread, same math as the double-digit upset alerts (55%+ went 61.6% ATS at the opener in 2021–26). */
-function coverPick(g){if(!g||g.mkt==null||g.model==null||g.hypo)return null;const d=(+g.model-+g.mkt)/2;if(Math.abs(d)<1e-6)return {tie:true,p:.5};const away=d>0;const team=away?g.a:g.h;const line=away?-g.mkt:+g.mkt;return {team,line:Math.round(line*2)/2,p:nPhi(Math.abs(d)/15.5)}}
+function coverPick(g){if(!g||g.mkt==null||g.model==null||g.hypo)return null;const d=(+g.model-+g.mkt)*(isPS(g)?.2:.5);if(Math.abs(d)<1e-6)return {tie:true,p:.5};const away=d>0;const team=away?g.a:g.h;const line=away?-g.mkt:+g.mkt;return {team,line:Math.round(line*2)/2,p:nPhi(Math.abs(d)/15.5)}}
 function projFav(g){const p=projH(g);return p>0?g.a:p<0?g.h:(g.model>0?g.a:g.h)}
-function wpSig(g){const M=S.meta||{};if(/post/i.test(M.seasonType||M.st||""))return 13;const w=+((g&&g.wk)||M.week||0);return w>=12?13:15.5}
+function wpSig(g){if(isPS(g))return 15;const M=S.meta||{};if(/post/i.test(M.seasonType||M.st||""))return 13;const w=+((g&&g.wk)||M.week||0);return w>=12?13:15.5}
 function projWP(g){return nPhi(Math.abs(projH(g))/wpSig(g))}
 function snNote(g){const fav=g.model>0?g.a:g.h,ml=Math.abs(g.model),wp=Math.round(100*nPhi(ml/wpSig(g)));const mk=g.mkt!=null?(g.mkt>0?g.a:g.h):null,mkl=g.mkt!=null?Math.abs(g.mkt):null;
   const pa=projOf(g.a),ph=projOf(g.h);const M=snMis(g);const big=M.filter(x=>x.gap>=40).slice(0,2),edgeM=M.filter(x=>x.gap<=-40).slice(0,1);
@@ -1870,7 +1871,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   e.preventDefault();e.stopPropagation();goTeam(t)},true);
 /* ---------- matchup dropdowns (every screen) ---------- */
 const MXO=new Set();
-function mxWP(g){const m=g.model!=null?g.model:g.mkt;if(m==null)return null;return nPhi(m/wpSig(g))}
+function mxWP(g){if(isPS(g))return nPhi(projH(g)/wpSig(g));const m=g.model!=null?g.model:g.mkt;if(m==null)return null;return nPhi(m/wpSig(g))}
 function moodMini(t,md,mo){const why=(md.d||[])[0];return `<div class="mxmood" style="--mc:${mo[3]}" title="${esc(t)} fan mood: ${esc(mo[1])} (${md.s}/100)"><span class="mxme">${mo[2]}</span><div class="mxmt"><div><span class="mxk">Fan mood</span> <b style="color:${mo[3]}">${esc(mo[1])}</b> <span class="mxk">${md.s}/100</span></div><div class="mxmbar"><i style="width:${md.s}%"></i></div>${why?`<div class="mxk mxmw">${why[0]>0?"▲":"▼"} ${esc(why[1])}</div>`:""}</div></div>`}
 function moodVs(g){if(typeof moodFor!=="function")return "";const A=moodFor(g.a),H=moodFor(g.h);if(!A&&!H)return "";
   const side=(t,R)=>{if(!R)return `<div class="card mvSide"><div class="mxtn">${badge(t)}<b>${esc(t)}</b></div><div class="mxk">No mood reading yet.</div></div>`;const [_,lab,emo,col]=moodOf(R.s);
@@ -1918,7 +1919,7 @@ function moodMerge(){const C=MOODC.filter(Boolean);if(!C.length){S.mood=null;ret
 function moodFor(t){const M=S.mood&&S.mood.t&&S.mood.t[t];if(!M)return null;const p=projOf(t);let s=M.s,adj=0;const d=(M.d||[]).slice();
   if(p&&p.cfp!=null&&p.cfp>=3){adj=Math.round(10*Math.min(1,p.cfp/60));d.splice(1,0,[1,`Playoff odds: ${pf(p.cfp)}`])}
   else if(p&&p.champ!=null&&p.champ>=15){adj=3;d.splice(1,0,[1,`Conference title odds: ${pf(p.champ)}`])}
-  s=Math.max(2,Math.min(98,s+adj));const g=nextGame(t);let nx=null;if(g&&g.model!=null){const me=g.a===t?g.model:-g.model,wp=Math.round(100*nPhi(me/wpSig(g))),o=g.a===t?g.h:g.a;nx=`Next: ${wp}% to win ${g.a===t?"at":"vs"} ${o}`}
+  s=Math.max(2,Math.min(98,s+adj));const g=nextGame(t);let nx=null;if(g&&g.model!=null){const me=g.a===t?g.model:-g.model,wp=Math.round(100*(isPS(g)?(g.a===t?mxWP(g):1-mxWP(g)):nPhi(me/wpSig(g)))),o=g.a===t?g.h:g.a;nx=`Next: ${wp}% to win ${g.a===t?"at":"vs"} ${o}`}
   return{s,M,d:d.slice(0,5),nx,adj}}
 function moodGauge(s,col){const ang=-90+s*1.8;const ticks=[0,20,40,60,80,100].map(v=>{const a=(-180+v*1.8)*Math.PI/180;return `<line x1="${100+70*Math.cos(a)}" y1="${100+70*Math.sin(a)}" x2="${100+62*Math.cos(a)}" y2="${100+62*Math.sin(a)}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`}).join("");
   return `<svg class="mdG" viewBox="0 0 200 116" aria-hidden="true"><defs><linearGradient id="mdGr" x1="0" x2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset=".35" stop-color="#f97316"/><stop offset=".55" stop-color="#facc15"/><stop offset=".78" stop-color="#a3e635"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
@@ -2011,7 +2012,7 @@ function renderRecord(){try{renderEveryGame()}catch(e){}const T_=S.tracker||{bet
   $("recTiles").innerHTML=`<div class="tile"><div class="k">Record</div><div class="v">${esc(s.record??"0-0")}</div><div class="s">${esc(s.pct??"")}</div></div><div class="tile"><div class="k">Units at −110</div><div class="v">${esc(s.units??"0.0")}</div></div><div class="tile"><div class="k">Beat the close</div><div class="v">${clvTile()}</div><div class="s">Bets where we got a better number than the close</div></div><div class="tile"><div class="k">Pending</div><div class="v">${(T_.bets||[]).filter(b=>!b.result).length}</div></div>`+(()=>{const F=(T_.bets||[]).filter(isFlipBet);if(!F.length)return"";const w=F.filter(b=>b.result==="W").length,l=F.filter(b=>b.result==="L").length;return `<div class="tile"><div class="k">Flip exceptions</div><div class="v">${w}-${l}</div><div class="s">Power-conference picks kept after a 3+ pt move flipped them to the dog. Tracked separately: ${F.length-w-l} pending</div></div>`})();
   $("recBody").innerHTML=(T_.bets||[]).map(b=>`<tr><td>${esc(b.wk)}</td><td><b>${esc(b.bet)}</b><div class="meta">${esc(b.game)}</div></td><td>${pill(b.tier==="Late Best Bet"?"Best Bet":b.tier)}${b.lm||b.tier==="Late Best Bet"?'<span class="lm">after move</span>':""}${isFlipBet(b)?'<span class="lm">flip exception</span>':""}</td><td class="num">${esc(b.line)}</td><td class="${b.result==="W"?"v-ok":b.result==="L"?"v-bad":""}">${esc(b.result||"Pending")}</td><td class="num">${esc(b.close??"—")}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">No bets logged yet.</td></tr>`;
   try{renderClv()}catch(e){}$("btBody").innerHTML=((S.backtest&&S.backtest.rows)||[]).map(r=>`<tr><td>${esc(r[0])}<div class="meta">${esc(r[1])}</div></td><td class="num">${esc(r[2])}</td><td class="num">${esc(r[3])}</td><td class="v-${esc(r[5]||"meh")}">${esc(r[4])}</td></tr>`).join("")}
-function renderMethod(){const m=S.meta||{};$("methodBody").innerHTML=(m.method||[]).map(x=>`<details ${x.open?"open":""}><summary>${esc(x.h)}</summary><p>${esc(x.p)}</p></details>`).join("")||`<div class="status">Method notes load with the data.</div>`}
+function renderMethod(){const m=S.meta||{};$("methodBody").innerHTML=(m.method||[]).concat([{h:"Win chances in bowls and the playoff",p:"In bowls and the CFP, win chances and projected scores use 80% of the current betting line and 20% of our own line. In the regular season it is half and half, using the opening line. We checked 214 bowl and playoff games from 2021 to 2025: opt-outs, transfers and coaching moves show up in the betting line faster than in season-long ratings, and the 80/20 mix was closer to the final margin in all five seasons. Our own line is still shown on every game."}]).map(x=>`<details ${x.open?"open":""}><summary>${esc(x.h)}</summary><p>${esc(x.p)}</p></details>`).join("")||`<div class="status">Method notes load with the data.</div>`}
 
 
 
@@ -2869,7 +2870,7 @@ async function gResCmpWide(c,D,stats,o){const {W,H,n,x0,gap,cw,top,foot,showW,sh
 /* ===== Bowl graphics (2026-12-06): "Bowl picks" slate (model winner + win % for every bowl in a date window) and "Bracket odds" (each CFP team's chances by round) ===== */
 function bwGames(){const L=allGames().filter(g=>g.ps||g.bowl).filter(g=>!g.done||gopt.bwDone).sort((a,b)=>String(a.k).localeCompare(String(b.k)));const day=k=>new Date(k).toLocaleDateString("en-CA",{timeZone:"America/New_York"});
   const days=[...new Set(L.map(g=>day(g.k)))];const sel=gopt.bwDay||"next";let out=L;if(sel==="next"){const d0=days[0];out=d0?L.filter(g=>{const d=Date.parse(g.k)-Date.parse(L[0].k);return d<3*864e5}):[]}else if(sel!=="all")out=L.filter(g=>day(g.k)===sel);return {L:out,days}}
-function bwWin(g){const hm=-g.model;const fav=hm>=0?g.h:g.a;return {fav,dog:fav===g.h?g.a:g.h,by:Math.abs(g.model),p:Phi(Math.abs(g.model)/13)}}
+function bwWin(g){if(isPS(g)){const h=projH(g),f=h<=0?g.h:g.a;return{fav:f,dog:f===g.h?g.a:g.h,by:Math.abs(h),p:projWP(g)}}const hm=-g.model;const fav=hm>=0?g.h:g.a;return {fav,dog:fav===g.h?g.a:g.h,by:Math.abs(g.model),p:Phi(Math.abs(g.model)/13)}}
 function bwOpts(){const {L,days}=bwGames();const dl=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
   return `<p class="small muted">${L.length} bowl game${L.length===1?"":"s"} on this graphic. Win chance = the model's line with postseason spread 13. No official best bets in bowls; leans are marked.</p><label for="go-bwDay">Games</label>${sel("go-bwDay",[["next","Next 3 days"],["all","All remaining bowls"],...days.map(d=>[d,dl(d)])],gopt.bwDay||"next")}<label for="go-bwMax">Max games</label>${sel("go-bwMax",[[6,"6"],[8,"8"],[10,"10"],[12,"12"]],String(gopt.bwMax||8))}<div class="ckrow">${chk("go-bwVegas",gopt.bwVegas!==false,"Show the Vegas line")}${chk("go-bwDone",gopt.bwDone,"Include finished games")}</div>`}
 async function gBowlPicks(c){const {L}=bwGames();const n=Math.min(L.length,+gopt.bwMax||8);if(!n)throw new Error("No bowl games on the board yet. They load once the bowl schedule is out.");const G2=L.slice(0,n);const {W,H}=dims();
@@ -3251,7 +3252,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* ===== Playoff scenario explorer (Reed Knapper build): pick winners, see the committee-style field ===== */
 let SCN=null,SCNB=null;
 function scnGames(){const T0=S.teams||{};const now=Date.now()-5*3600e3;return allGames().filter(g=>!g.done&&g.k&&new Date(g.k).getTime()>now&&(T0[g.a]||T0[g.h]))}
-function scnPA(g){const m=g.mkt!=null&&g.model!=null?0.5*(+g.mkt)+0.5*(+g.model):(g.model!=null?+g.model:(g.mkt!=null?+g.mkt:0));return nPhi(m/15.5)}
+function scnPA(g){if(isPS(g))return mxWP(g);const m=g.mkt!=null&&g.model!=null?0.5*(+g.mkt)+0.5*(+g.model):(g.model!=null?+g.model:(g.mkt!=null?+g.mkt:0));return nPhi(m/15.5)}
 function scnFav(g){return scnPA(g)>=.5?g.a:g.h}
 function scnInit(){if(SCN)return;SCN={};let q=null;try{q=new URLSearchParams(location.search).get("scn")}catch(e){}const byId={};for(const g of scnGames())byId[String(g.id)]=g;
   if(q)for(const tok of q.split(",")){const [id,sd]=tok.split(".");const g=byId[id];if(g)SCN[id]=sd==="a"?g.a:g.h}
@@ -3331,7 +3332,7 @@ function brField(){const off=cfpFieldNow();if(off)return {f:off,official:true};c
 function brRat(t){const r=((S.ratings&&S.ratings.rows)||[]).find(x=>x[1]===t);return r?+r[3]:null}
 function brGame(a,b){return allGames().find(g=>((g.a===a&&g.h===b)||(g.a===b&&g.h===a))&&Date.parse(g.k)>Date.parse("2026-12-14"))}
 function brP(a,b,host){const g=brGame(a,b);if(g&&g.done&&g.final){const sa=g.a===a?g.final.ap:g.final.hp,sb=g.a===a?g.final.hp:g.final.ap;return sa>sb?1:sa<sb?0:.5}
-  let m=null;if(g&&g.model!=null){const hm=-g.model;m=g.h===a?hm:-hm}else{const ra=brRat(a),rb=brRat(b);if(ra==null||rb==null)return .5;m=ra-rb+(host===a?BR_HFA:host===b?-BR_HFA:0)}return Phi(m/BR_SIG)}
+  let m=null;if(g&&g.model!=null){const hm=isPS(g)?-projH(g)*BR_SIG/15:-g.model;m=g.h===a?hm:-hm}else{const ra=brRat(a),rb=brRat(b);if(ra==null||rb==null)return .5;m=ra-rb+(host===a?BR_HFA:host===b?-BR_HFA:0)}return Phi(m/BR_SIG)}
 function brMix(A,B,hostFn){const out={};for(const a in A)for(const b in B){const p=A[a]*B[b];if(!p)continue;const h=hostFn?hostFn(a,b):null;const w=brP(a,b,h);out[a]=(out[a]||0)+p*w;out[b]=(out[b]||0)+p*(1-w)}return out}
 function brSim(F){const one=t=>({[t]:1});const host=(x,y)=>F.indexOf(x)<F.indexOf(y)?x:y;
   const r1=[[7,8],[4,11],[5,10],[6,9]].map(([i,j])=>({a:F[i],b:F[j],w:brMix(one(F[i]),one(F[j]),host)}));
@@ -5078,7 +5079,7 @@ async function gPropParlay(c){if(!PPL)await loadProps();let st;if(gopt.xpSet==="
 xpInit();
 
 /* ---------- Group of 6 power ratings ---------- */
-let PRH=null;dfetch("data/prhist.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{PRH=d;try{renderG6()}catch(e){}}).catch(()=>{});
+/*TX*/let PRH=null;/* the weekly rank line comes from the published rating trend */
 const P4C=new Set(["SEC","Big Ten","Big 12","ACC"]);const isG6=r=>r&&!P4C.has(r[2])&&r[2]!=="FBS Independents";let g6conf="";
 function g6Rows(){const R=((S.ratings&&S.ratings.rows)||[]).filter(isG6).slice().sort((a,b)=>a[0]-b[0]);const res=R.slice().sort((a,b)=>(a[15]??999)-(b[15]??999));const rr_={};res.forEach((r,i)=>rr_[r[1]]=i+1);
   const names=new Set(R.map(r=>r[1]));let pg=null,pre=null,hist=null;
@@ -5579,7 +5580,7 @@ const WM=[0,.99,.6,1.97,.87,.54,.92,2.09,.75,.42,1.43,.74,.41,.87,1.94,.73,.57,1
 const KD=[1,.88,.61,.32];
 function rng(seed){let a=0;for(const ch of String(seed))a=(a*31+ch.charCodeAt(0))>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function gs(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
-function means(g,adj){const mu=-(+g.model)+((adj&&adj.m)||0);let tot=+(g.tot&&g.tot.model);if(!tot)tot=+(g.tot&&g.tot.cur)||52;return{mu,tot:Math.max(20,tot+((adj&&adj.t)||0)),sd:wpSig(g)}}
+function means(g,adj){const mu=-(typeof isPS==="function"&&isPS(g)?projH(g):+g.model)+((adj&&adj.m)||0);let tot=+(g.tot&&g.tot.model);if(!tot)tot=+(g.tot&&g.tot.cur)||52;return{mu,tot:Math.max(20,tot+((adj&&adj.t)||0)),sd:wpSig(g)}}
 function one(M,r){const mg=M.mu+M.sd*gs(r);const tt=Math.max(Math.abs(mg)+3,M.tot+14.5*gs(r));const H=Math.max(0,Math.round((tt+mg)/2)),A=Math.max(0,Math.round((tt-mg)/2));const s=mg>=0?1:-1;
   const C=[];let sum=0;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const h=H+i,a=A+j;if(h<0||a<0||(h-a)*s<=0)continue;const w=(WS[h]??1)*(WS[a]??1)*(WM[Math.abs(h-a)]??1)*KD[Math.abs(i)]*KD[Math.abs(j)];sum+=w;C.push([h,a,w])}
   let x=r()*sum;for(const c of C){x-=c[2];if(x<=0)return[c[0],c[1]]}return s>0?[Math.max(H,A+1),A]:[H,Math.max(A,H+1)]}

@@ -1,7 +1,7 @@
 /* bowl and playoff games arrive with no upset numbers: work them out with the same formula the weekly pipeline uses.
    No "Alert" tier here, because the postseason has no official picks. Finished games are left alone. */
 function upsFill(g){try{if(g.ups||g.done||!(g.ps||g.bowl)||g.mkt==null||g.model==null||Math.abs(+g.mkt)<7)return g;
-  const aw=+g.mkt<0,dog=aw?g.a:g.h,fav=aw?g.h:g.a,sp=Math.abs(+g.mkt),dm=(aw?1:-1)*(+g.model),r1=x=>Math.round(x*10)/10;const idx=r1(nPhi(dm/16)*100),vegas=r1(nPhi(-sp/14.75)*100);const why=[];
+  const aw=+g.mkt<0,dog=aw?g.a:g.h,fav=aw?g.h:g.a,sp=Math.abs(+g.mkt),dm=(aw?1:-1)*(+g.model),r1=x=>Math.round(x*10)/10;/* chance shown = the site projection: on its own the index overrates big underdogs (said 38%, hit 29% on 144 games since 2021) */const idx=r1((isPS(g)?nPhi((aw?1:-1)*projH(g)/15):nPhi(dm/16))*100),vegas=r1(nPhi(-sp/14.75)*100);const why=[];
   if(dm+sp>=3)why.push(dm>0?`Index makes ${dog} a ${r1(dm)}-pt favorite, not a ${sp}-pt dog`:`Index makes ${dog} a ${r1(-dm)}-pt dog, not ${sp}`);
   if(g.as&&g.hs){for(const x of snMis(g)){if(why.length>=3)break;if(x.or==null||x.dr==null)continue;if(x.o===dog&&x.gap>=30)why.push(`${dog}'s ${x.on.toLowerCase()} (#${x.or}) vs ${fav}'s ${x.dn.toLowerCase()} (#${x.dr})`);else if(x.d===dog&&x.gap<=-30)why.push(`${dog}'s ${x.dn.toLowerCase()} (#${x.dr}) vs ${fav}'s ${x.on.toLowerCase()} (#${x.or})`)}
     const dt=(aw?g.as:g.hs)[11],ft=(aw?g.hs:g.as)[11];if(why.length<3&&dt&&ft&&ft-dt>5)why.push(`${dog} has the more talented roster (#${dt} vs #${ft})`)}

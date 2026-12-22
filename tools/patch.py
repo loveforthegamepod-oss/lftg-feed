@@ -231,6 +231,32 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
     if '/*AV*/' not in s:
         R('    if(r.s&&r.s.out&&r.b&&!r.b.out)r.b.up=true}','    /*AV*/if(r.k==="QB"&&r.s&&r.s.out&&(!r.b||r.b.out||(r.b.pos&&r.b.pos!=="QB"))){const q=typeof avQB==="function"&&avQB(t);if(q)r.b={n:q.n[0],num:"",pos:"QB",line:q.note,lw:true}}\n    if(r.s&&r.s.out&&r.b&&!r.b.out)r.b.up=true}')
         R('g.ups&&g.ups.tier)nar.push(','g&&typeof avLines==="function")for(const t of [g.a,g.h])for(const x of avLines(t))nar.push(`${t}: ${x.b}. ${x.d}${/[.]$/.test(x.d)?"":"."} (${x.s})`);if(g.ups&&g.ups.tier)nar.push(')
+    if '/*PS8*/' not in s:
+        # Bowls and CFP (Dec 22 backtest, 2021-25, 214 games): our disagreement with the current line has pointed the wrong way (slope -0.52 +/- 0.20), so projections use 80% current line + 20% index. Only games kicking off after the change.
+        R('function projH(g){if(!g)return 0;','/*PS8*/function isPS(g){return !!g&&!!(g.ps||g.bowl)&&g.mkt!=null&&g.model!=null&&Date.parse(g.k)>=Date.parse("2026-12-22T21:00:00Z")}\nfunction projH(g){if(!g)return 0;if(isPS(g))return 0.8*+g.mkt+0.2*+g.model;')
+        R('function wpSig(g){','function wpSig(g){if(isPS(g))return 15;')
+        R('function mxWP(g){','function mxWP(g){if(isPS(g))return nPhi(projH(g)/wpSig(g));')
+        R('return null;const d=(+g.model-+g.mkt)/2;','return null;const d=(+g.model-+g.mkt)*(isPS(g)?.2:.5);')
+        R('const P=0.5*ln+0.5*(+g.model);const dm=dogHome?-P:P;','const P=isPS(g)?projH(g):0.5*ln+0.5*(+g.model);const dm=dogHome?-P:P;')
+        R('const P=hasM&&hasI?0.5*(+g.mkt)+0.5*(+g.model):ln;','const P=isPS(g)?projH(g):hasM&&hasI?0.5*(+g.mkt)+0.5*(+g.model):ln;')
+        R('function scnPA(g){','function scnPA(g){if(isPS(g))return mxWP(g);')
+        R('function bwWin(g){','function bwWin(g){if(isPS(g)){const h=projH(g),f=h<=0?g.h:g.a;return{fav:f,dog:f===g.h?g.a:g.h,by:Math.abs(h),p:projWP(g)}}')
+        R('if(g&&g.model!=null){const hm=-g.model;m=','if(g&&g.model!=null){const hm=isPS(g)?-projH(g)*BR_SIG/15:-g.model;m=')
+        R('wp=Math.round(100*nPhi(ml/wpSig(g)));const mk=','wp=Math.round(100*nPhi(ml/wpSig(g)));const mk=') if False else None
+        R('wp=Math.round(100*nPhi(me/wpSig(g))),o=','wp=Math.round(100*(isPS(g)?(g.a===t?mxWP(g):1-mxWP(g)):nPhi(me/wpSig(g)))),o=')
+    s=s.replace('<span class="r">index ${u.idx','<span class="r">us ${u.idx')
+    if '/*TX*/' not in s:
+        R('let PRH=null;dfetch("data/prhist.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{PRH=d;try{renderG6()}catch(e){}}).catch(()=>{});','/*TX*/let PRH=null;/* the weekly rank line comes from the published rating trend */')
+        R('<div class="s">Edge 4–5, not bets</div>','<div class="s">Smaller edges, not bets</div>')
+        if p.endswith('reed.html'):
+            R('<span><b>RKR line</b>${esc(ddLine(g,x.P))}</span>','<span><b>Blended line</b>${esc(ddLine(g,x.P))}</span>')
+            R('Cover chance uses the RKR line (50% market + 50% RKR, the blend that predicted margins best in testing; σ 15.5).','Cover chance uses a blend of the market and the RKR line: half and half in the regular season, 80% market in bowls and the CFP. Those mixes predicted margins best in testing.')
+            R("chance to win outright on the RKR line (50% market + 50% RKR, σ 15.5; 13 from Week 12 on, when favorites have proven safer).","chance to win outright, from a blend of the market and the RKR line (half and half in the regular season, 80% market in bowls and the CFP).")
+        else:
+            R('Cover chance uses the LFTG line (50% market + 50% index, the blend that predicted margins best in testing; σ 15.5).','Cover chance uses the LFTG line, a blend of the market and the index: half and half in the regular season, 80% market in bowls and the CFP. Those mixes predicted margins best in testing.')
+            R("chance to win outright on the LFTG line (50% market + 50% index, σ 15.5; 13 from Week 12 on, when favorites have proven safer).","chance to win outright on the LFTG line, a blend of the market and the index (half and half in the regular season, 80% market in bowls and the CFP).")
+        R('<span><b>Index</b>${u.idx.toFixed(0)}%</span>','<span><b>${isPS(g)?"Our chance":"Index"}</b>${u.idx.toFixed(0)}%</span>')
+        R('(m.method||[]).map(x=>`<details','(m.method||[]).concat([{h:"Win chances in bowls and the playoff",p:"In bowls and the CFP, win chances and projected scores use 80% of the current betting line and 20% of our own line. In the regular season it is half and half, using the opening line. We checked 214 bowl and playoff games from 2021 to 2025: opt-outs, transfers and coaching moves show up in the betting line faster than in season-long ratings, and the 80/20 mix was closer to the final margin in all five seasons. Our own line is still shown on every game."}]).map(x=>`<details')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]

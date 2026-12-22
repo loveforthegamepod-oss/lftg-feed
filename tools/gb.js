@@ -98,7 +98,7 @@ const WM=[0,.99,.6,1.97,.87,.54,.92,2.09,.75,.42,1.43,.74,.41,.87,1.94,.73,.57,1
 const KD=[1,.88,.61,.32];
 function rng(seed){let a=0;for(const ch of String(seed))a=(a*31+ch.charCodeAt(0))>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function gs(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
-function means(g,adj){const mu=-(+g.model)+((adj&&adj.m)||0);let tot=+(g.tot&&g.tot.model);if(!tot)tot=+(g.tot&&g.tot.cur)||52;return{mu,tot:Math.max(20,tot+((adj&&adj.t)||0)),sd:wpSig(g)}}
+function means(g,adj){const mu=-(typeof isPS==="function"&&isPS(g)?projH(g):+g.model)+((adj&&adj.m)||0);let tot=+(g.tot&&g.tot.model);if(!tot)tot=+(g.tot&&g.tot.cur)||52;return{mu,tot:Math.max(20,tot+((adj&&adj.t)||0)),sd:wpSig(g)}}
 function one(M,r){const mg=M.mu+M.sd*gs(r);const tt=Math.max(Math.abs(mg)+3,M.tot+14.5*gs(r));const H=Math.max(0,Math.round((tt+mg)/2)),A=Math.max(0,Math.round((tt-mg)/2));const s=mg>=0?1:-1;
   const C=[];let sum=0;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const h=H+i,a=A+j;if(h<0||a<0||(h-a)*s<=0)continue;const w=(WS[h]??1)*(WS[a]??1)*(WM[Math.abs(h-a)]??1)*KD[Math.abs(i)]*KD[Math.abs(j)];sum+=w;C.push([h,a,w])}
   let x=r()*sum;for(const c of C){x-=c[2];if(x<=0)return[c[0],c[1]]}return s>0?[Math.max(H,A+1),A]:[H,Math.max(A,H+1)]}
