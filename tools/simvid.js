@@ -23,7 +23,7 @@ const lastName=n=>{const p=String(n||"").replace(/ (Jr\.|Sr\.|II|III|IV)$/,"").s
 /* ---------- players: starters from the two-deep, yards per game from last 3 games (else season / games) ---------- */
 function yds(s,kind){s=String(s||"").replace(/(\d),(\d{3})(?!\d)/g,"$1$2");let m;if(kind==="QB")m=/\d+\/\d+,\s*(-?\d+)\s*yds/.exec(s);else if(kind==="RB")m=/car,\s*(-?\d+)\s*yds/.exec(s);else m=/rec,\s*(-?\d+)\s*yds/.exec(s);return m?+m[1]:null}
 function rushQB(s){const m=/(-?\d+) rush yds/.exec(String(s||""));return m?+m[1]:0}
-function starter(team,k,kind){let D;try{D=d2Team(team)}catch(e){D=null}if(!D)return null;const row=D.rows.find(r=>r.k===k);if(!row)return null;const p=row.s&&!row.s.out?row.s:row.b&&!row.b.out?row.b:row.s;if(!p)return null;
+function starter(team,k,kind){let D;try{D=d2Team(team)}catch(e){D=null}if(!D)return null;const row=D.rows.find(r=>r.k===k);if(!row)return null;/* never a player who is out, and never a receiver or punter standing in as the backup quarterback */const ok=x=>x&&!x.out&&(kind!=="QB"||!x.pos||x.pos==="QB");const p=ok(row.s)?row.s:ok(row.b)?row.b:null;if(!p)return null;
   const gp=(D.ST&&D.ST.t&&+D.ST.t.gp)||12;const l3=yds(p.line,kind),sz=yds(p.season,kind);const per=l3!=null&&l3>0?l3/3:sz!=null?sz/gp:null;if(per==null||per<=0)return null;
   return{n:p.n,num:p.num||"",team,kind,avg:per,szn:sz!=null?sz/gp:null,rush:kind==="QB"?rushQB(p.season)/gp:0,cut:kind==="QB"?300:100}}
 function teamLine(team){let st=null;try{st=d2St(team)}catch(e){}const t=st&&st.t||{};return{gp:+t.gp||null,ppg:t.ppg!=null?+t.ppg:null,opp:t.opp!=null?+t.opp:null,ypg:t.ypg!=null?+t.ypg:null}}

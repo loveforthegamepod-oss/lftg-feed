@@ -228,6 +228,9 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
         R('cw=(W-128-30)/2,ch=WD?300:Math.min(420,H*.33);for(const [k,t] of [[0,g.a],[1,g.h]]){','cw=(W-128-30)/2,ch=WD?300:Math.min(420,H*.33);/*SLK3*/const sk=SLK(c);if(sk)await slDuo(c,g,64,top,W-128,ch,true);else for(const [k,t] of [[0,g.a],[1,g.h]]){')
         R('  c.save();c.beginPath();c.arc(W/2,top+ch*.42,WD?54:60,0,7);','  if(!sk){c.save();c.beginPath();c.arc(W/2,top+ch*.42,WD?54:60,0,7);')
         R('c.fillText(g.n?"VS":"@",W/2,top+ch*.42+17);','c.fillText(g.n?"VS":"@",W/2,top+ch*.42+17)}')
+    if '/*AV*/' not in s:
+        R('    if(r.s&&r.s.out&&r.b&&!r.b.out)r.b.up=true}','    /*AV*/if(r.k==="QB"&&r.s&&r.s.out&&(!r.b||r.b.out||(r.b.pos&&r.b.pos!=="QB"))){const q=typeof avQB==="function"&&avQB(t);if(q)r.b={n:q.n[0],num:"",pos:"QB",line:q.note,lw:true}}\n    if(r.s&&r.s.out&&r.b&&!r.b.out)r.b.up=true}')
+        R('g.ups&&g.ups.tier)nar.push(','g&&typeof avLines==="function")for(const t of [g.a,g.h])for(const x of avLines(t))nar.push(`${t}: ${x.b}. ${x.d}${/[.]$/.test(x.d)?"":"."} (${x.s})`);if(g.ups&&g.ups.tier)nar.push(')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
