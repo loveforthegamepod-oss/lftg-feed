@@ -95,8 +95,9 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
     if LF:
         i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
         aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
-    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')
-    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+aj
+    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()
+    BRN='RKR' if p.endswith('reed.html') else 'LFTG'
+    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+aj
     # ---- speed (Dec 22): logos drawn ahead of time, pages built only when opened ----
     if '/*LZ*/' not in s:
         LJ=json.load(open('/home/claude/gameblocks/logos.json'))
@@ -143,6 +144,90 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
     if 'function syncRanks' not in s:
         R('let rq=0;function renderAll(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{','/* games not played yet show the current overall rank and rating; finished games keep their pregame numbers */\nfunction syncRanks(){const R=(S.ratings&&S.ratings.rows)||[];if(!R.length)return;const M=new Map(R.map(r=>[r[1],r]));for(const L of [S.games,S.board&&S.board.games])for(const g of L||[]){if(!g||g.done||g.final||Date.parse(g.k)<=Date.now())continue;for(const [t,k] of [[g.a,"as"],[g.h,"hs"]]){const r=M.get(t);if(r&&g[k]&&g[k][0]!=null&&g[k][0]!==r[0]){g[k]=g[k].slice();g[k][0]=r[0];if(g[k][1]!=null)g[k][1]=r[3]}}}}\nlet rq=0;function renderAll(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{try{syncRanks()}catch(e){}')
     if 'APPX.vs(' not in s: R('if(window.GBK&&$("muSim"))GBK.simUI($("muSim"),g);','if(window.APPX)APPX.vs(g);if(window.GBK&&$("muSim"))GBK.simUI($("muSim"),g);')
+    if '/*G5*/' not in s:
+        R('function allGames0(){','/*G5*//*G5END*/\nfunction allGames0(){')
+        R('espnFinal:true}):g})}}catch(e){}return G}','espnFinal:true}):g})}}catch(e){}return G.map(upsFill)}')
+        R('async function gPickem(c){const d=pkDoc();','async function gPickem(c){const d=pkCard();')
+        R('if(mode==="standings"){const st=pkStandings();','if(mode==="standings"){const st=pkStand2();')
+        R('throw new Error("Add players and picks first.")','throw new Error("Standings fill in once a game you picked is final.")')
+        s,k=re.subn(r'throw new Error\("Add games to this week\'s [^"]*"\)','throw new Error("No open games with lines right now.")',s);assert k==1
+        s,k=re.subn(r'From Bets → [^.<]*\. The card shows up to 12 games and 5 players beside the model\.',"Your picks from the pick'em page, beside the model. With fewer than 10 picks, the biggest open games fill the rest.",s);assert k==1
+        R('async function gTriple(c){if(!PP&&!PPL)await loadProps();const B=liveBets();','let TRL=[];async function gTriple(c){if(!PP)await loadProps();for(let i=0;i<40&&!PP;i++)await new Promise(r=>setTimeout(r,150));const post=isPostWk();const B=liveBets(post);')
+        R('let prop=null;if(PP){for(const x of ppPlayers()){const gm=PP.g[x.gi];if(side&&','let prop=null,prop2=null;const findProp=skip=>{let prop=null;if(PP){for(const x of ppPlayers()){const gm=PP.g[x.gi];if(skip&&String(gm[0])===skip)continue;if(side&&')
+        R('if(!prop||e.edge>prop.e.edge)prop={x,mk,b,e,odds}}}}','if(!prop||e.edge>prop.e.edge)prop={x,mk,b,e,odds}}}}return prop};prop=findProp();if(prop&&post&&!(side&&tot))prop2=findProp(String(PP.g[prop.x.gi][0]));')
+        R('legs.push({tag:"SIDE",','legs.push({tag:side.g.tier==="Lean"?"SIDE · LEAN":"SIDE",')
+        R('legs.push({tag:"TOTAL",','legs.push({tag:tot.g.tot.tier==="Lean"?"TOTAL · LEAN":"TOTAL",')
+        R('  if(prop){legs.push({tag:"PROP"','  for(const prop_ of [prop,prop2])if(prop_){const prop=prop_;legs.push({tag:"PROP"')
+        s,k=re.subn(r'"One side · one total · one prop"\)(?=;const LY)','(()=>{TRL=legs.map(l=>l.txt);const n=legs.filter(l=>l.tag==="PROP").length;return [side?"One side":"",tot?"One total":"",n?(n>1?"Two props":"One prop"):""].filter(Boolean).map((t,i)=>i?t.toLowerCase():t).join(" · ")})())',s);assert k==1
+        R("and the strongest prop from a third game. Hit chance multiplies each leg's backtested rate.","and the strongest prop from a third game. In bowl season there are no official picks, so the side and total come from the leans, and a second prop fills in when there is no total. Hit chance multiplies each leg's rate.")
+        R('case "triple":{for(const b of B().slice(0,2))','case "triple":{if(TRL.length){out.lines.push(...TRL);break}for(const b of B().slice(0,2))')
+    i=s.index('/*G5*/');j=s.index('/*G5END*/');s=s[:i]+'/*G5*/\n'+open('/home/claude/gameblocks/g5.js').read()+s[j:]
+    if '/*SLK*/' not in s:
+        for f in ['bg(c,W,H,fallback)','teamFill(c,n,x,y,w,h)','kicker(c,txt,x,y,align,size)','chrome(c,W,H)']:
+            n=f.split('(')[0];R('function '+f+'{','function '+n+'0'+f[len(n):]+'{')
+        R('function rr(c,x,y,w,h,r){','/*SLK*//*SLKEND*/\nfunction rr(c,x,y,w,h,r){')
+        R('c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}','c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();if(c.__sl)c.__rr=[x,y,w,h,r]}')
+        R('fontHook(c);instr(c);CURB="body"','fontHook(c);instr(c);slHook(c);CURB="body"')
+        R('fontHook(c);c.letterSpacing="0px";CURB="body";','fontHook(c);slHook(c);c.letterSpacing="0px";CURB="body";')
+        R('set(v){d.set.call(this,mapFont(String(v)))}','set(v){let f=mapFont(String(v));if(this.__sl&&f===String(v))f=slFont(f);d.set.call(this,f)}')
+        R('const st=GS.titleStyle;if(st==="bubble")','const st=GS.titleStyle;if(st==="sleek"&&SLK(c)){if(maxW==null)maxW=room(c,x,y-size*.8,y+size*.1,align);return titleSleek(c,txt,x,y,size,maxW,align)}if(st==="bubble"||st==="sleek")')
+        R('family=Barlow+Condensed:wght@600;800','family=Barlow+Condensed:wght@600;700;800')
+        R('async function loadPicked(){await gfxFonts();const L=[];','async function loadPicked(){await gfxFonts();const L=GS.look==="classic"?[]:["600 30px \'Barlow Condensed\'","700 60px \'Barlow Condensed\'","800 80px \'Barlow Condensed\'"];')
+        s=s.replace('titleStyle:"bubble",pattern:"lights"','look:"sleek",titleStyle:"sleek",pattern:"sleek"')
+        s=re.sub(r'if\(sv\.brandV!==(\d)\)\{',lambda m:'if(sv.brandV!==%d){'%(int(m[1])+1),s);s=re.sub(r'sv\.brandV=(\d)\}',lambda m:'sv.brandV=%d}'%(int(m[1])+1),s);s=re.sub(r'\}catch\(e\)\{\}GS\.brandV=(\d);',lambda m:'}catch(e){}GS.brandV=%d;'%(int(m[1])+1),s)
+        s,k=re.subn(r'sel\("gs-titleStyle",\[\["bubble"','sel("gs-titleStyle",[["sleek","Sleek (slim, slanted)"],["bubble"',s);assert k==1
+        s,k=re.subn(r'sel\("gs-pattern",\[\["lights"','sel("gs-pattern",[["sleek","Sleek glow"],["lights"',s);assert k==1
+        R('$("gfxStyle").innerHTML=`<div class="g2">','$("gfxStyle").innerHTML=`<div class="g2"><div><label for="gs-look">Graphic look</label>${sel("gs-look",[["sleek","Sleek (new)"],["classic","Classic (bold blocks)"]],GS.look||"sleek")}</div>')
+        R('if(k==="logoStyle")GS.logo3d=v!=="flat";','if(k==="look"){GS.titleStyle=v==="classic"?"bubble":"sleek";GS.pattern=v==="classic"?"lights":"sleek"}if(k==="logoStyle")GS.logo3d=v!=="flat";')
+        R('if(k==="theme"){renderStyle()}','if(k==="theme"||k==="look"){renderStyle()}')
+        # rank tiles
+        a=s.index('async function tileWide(');b=s.index('function tbdTile(');s=s[:a]+s[a:b].replace('teamFill(','tileFill(')+s[b:]
+        a=s.index('async function tile(c,n');b=s.index('function moveOf0(');t=s[a:b].replace('teamFill(','tileFill(');assert t.count('c.clip();{const sh=')==1
+        t=t.replace('c.clip();{const sh=','c.clip();if(!SLK(c)){const sh=').replace('c.fillStyle=CFPSKIN?"#050505":"#2b2d33";c.fillRect(x,y+lh,w,h-lh)','c.fillStyle=CFPSKIN?"#050505":SLK(c)?"rgba(4,7,12,.55)":"#2b2d33";c.fillRect(x,y+lh,w,h-lh)')
+        q='c.fillStyle="#fff";c.shadowColor="rgba(0,0,0,.25)";c.shadowBlur=8;c.fill();c.restore();c.fillStyle="#111";';assert t.count(q)==1
+        t=t.replace(q,'if(SLK(c)){c.restore();c.fillStyle="#fff"}else{c.fillStyle="#fff";c.shadowColor="rgba(0,0,0,.25)";c.shadowBlur=8;c.fill();c.restore();c.fillStyle="#111"}');s=s[:a]+t+s[b:]
+        # badge ring
+        R('rr(c,x-r,y-r,2*r,2*r,R);c.lineWidth=Math.max(4,r*.07);c.strokeStyle=','const sk=SLK(c),q=sk?r*.07:0;rr(c,x-r-q,y-r-q,2*(r+q),2*(r+q),R+(R>=r?q:0));c.lineWidth=sk?Math.max(2,r*.03):Math.max(4,r*.07);c.strokeStyle=sk&&GS.badgeRing!=="gold"?GS.accent:')
+        R('async function brandBadge(c,x,y,r){if(!GS.badge)return;[x,y,r]=bPos(x,y,r);','async function brandBadge(c,x,y,r){if(!GS.badge)return;[x,y,r]=bPos(x,y,r);if(SLK(c))r*=.88;')
+        # matchup: portrait / square / story
+        R('  const cw=(W-140-40)/2;\n  for(const [i,n,s] of [[0,g.a,g.as||[]],[1,g.h,g.hs||[]]]){const x=70+i*(cw+40);','  const cw=(W-140-40)/2;const sk=SLK(c);if(sk){await slDuo(c,g,64,top,W-128,ch,best);if(rows.length)slRows(c,rows,64,top+ch+gapB*.6,W-128,bh+gapB*.2,best)}\n  if(!sk)for(const [i,n,s] of [[0,g.a,g.as||[]],[1,g.h,g.hs||[]]]){const x=70+i*(cw+40);')
+        R('  c.save();c.beginPath();c.arc(W/2,top+ch*.42,62,0,7);','  if(!sk){c.save();c.beginPath();c.arc(W/2,top+ch*.42,62,0,7);')
+        R('W/2,top+ch*.42+19);\n  if(rows.length){','W/2,top+ch*.42+19)}\n  if(rows.length&&!sk){')
+        # matchup: 16:9
+        R('  for(const [i,n,st] of [[0,g.a,g.as||[]],[1,g.h,g.hs||[]]]){const x=70+i*(cw+gap);','  const sk=SLK(c);if(sk)await slDuo(c,g,64,top,W-128,chh,best);else for(const [i,n,st] of [[0,g.a,g.as||[]],[1,g.h,g.hs||[]]]){const x=70+i*(cw+gap);')
+        R('  c.save();c.beginPath();c.arc(W/2,top+chh/2,68,0,7);','  if(!sk){c.save();c.beginPath();c.arc(W/2,top+chh/2,68,0,7);')
+        R('W/2,top+chh/2+20);c.textAlign="left";','W/2,top+chh/2+20);c.textAlign="left"}')
+        R('  const by=top+chh+34,bh=H-by-130;c.save();rr(c,70,by,W-140,bh,30);','  if(sk){for(const e of extra){L.push({t:e.t,s:40,conf:e.col==="#7ff0bf"?3:0,dim:!/^CONF/.test(e.t)})}const n=L.length,half=Math.ceil(n/2),y1=top+chh+20,h1=H-y1-116;if(n>3){slRows(c,L.slice(0,half),64,y1,(W-128)/2-40,h1,best);slRows(c,L.slice(half),W/2+40,y1,(W-128)/2-40,h1,best)}else if(n)slRows(c,L,W*.2,y1,W*.6,h1,best);chrome(c,W,H);return{W,H}}\n  const by=top+chh+34,bh=H-by-130;c.save();rr(c,70,by,W-140,bh,30);')
+        # matchup backgrounds: two-sided glow
+        R('  if(!cols&&!best){let gr=','  if(!cols&&!best&&SLK(c)&&GS.pattern==="sleek")slBg(c,W,H,[th.c1,ta.c1],true);else if(!cols&&!best){let gr=')
+        R('  if(!themeCols()){let gr=c.createLinearGradient(0,0,W/2,H);','  if(!themeCols()&&SLK(c)&&GS.pattern==="sleek")slBg(c,W,H,[th.c1,ta.c1],true);else if(!themeCols()){let gr=c.createLinearGradient(0,0,W/2,H);')
+    i=s.index('/*SLK*/');j=s.index('/*SLKEND*/');s=s[:i]+'/*SLK*/\n'+open('/home/claude/gameblocks/sleek.js').read()+s[j:]
+    if '/*MH*/' not in s:
+        a=s.index('<div class="muhead" style="background:linear-gradient(90deg,${shade(ta.c1,-.3)} 0,${ta.c1}22 50%,${th.c1}22',s.index('function openMatchup0('));b=s.index('<div class="mubody">',a);assert b-a<1500
+        s=s[:a]+'${/*MH*/MUH.head(g)}\n   '+s[b:]
+        R('$("bxBody").innerHTML=bxHead(g,null)+`<div class="status">Loading box score…</div>`;if(!d.open)','const pv=MUH.isPre(g);$("bxBody").innerHTML=pv?"":bxHead(g,null)+`<div class="status">Loading box score…</div>`;if(pv)MUH.preview(g,$("bxBody"));if(!d.open)')
+        R('if(BXID!==id)return;$("bxBody").innerHTML=bxHead(g,j)+bxBody(g,j);','if(BXID!==id)return;if($("bxBody").querySelector(".mpTs")&&MUH.isPre(g)){if(j)MUH.extra(g,j);return}$("bxBody").innerHTML=bxHead(g,j)+bxBody(g,j);')
+        R('function queueBuild(ms){','function queueBuild(ms){if(gsel==="simvid")return;')
+        R('async function build(quiet){','async function build(quiet){if(gsel==="simvid")return;')
+        R('$("gfxPrev").scrollIntoView({behavior:"smooth",block:"start"}),50)}','{const t=document.querySelector("nav.tabs"),k=document.querySelector(".lvtick");let b=0;for(const e of [t,k])if(e){const r=e.getBoundingClientRect();if(getComputedStyle(e).position==="sticky"||getComputedStyle(e).position==="fixed"||r.bottom<260&&scrollY>60&&r.bottom>0)if(r.top<200)b=Math.max(b,r.bottom)}document.documentElement.style.setProperty("--gfxTop",Math.round(Math.min(220,b||0)+14)+"px");$("gfxPrev").scrollIntoView({behavior:"smooth",block:"start"})},50)}\n$("gfxImg").addEventListener("click",()=>{if(!LYON)$("gfxPrev").classList.toggle("full")});addEventListener("resize",()=>{try{drawLy()}catch(e){}});')
+        R('gopt.game=B[0]?B[0].g.id:(G[0]&&G[0].id)||"";','gopt.game=B[0]?B[0].g.id:(G.find(isLive)||G[0]||{}).id||"";')
+        R('if(gsel==="bestbet"){const B=liveBets();','if(gsel==="bestbet"){let B=liveBets();if(!B.length&&isPostWk())B=liveBets(true).sort((a,b)=>(b.kind==="spread"?+b.g.edge:+b.g.tot.edge)-(a.kind==="spread"?+a.g.edge:+a.g.tot.edge));')
+        s=s.replace('t:`BEST BET: ${g.tot.side','t:`${g.tot.tier==="Best Bet"?"BEST BET":g.tot.tier==="Lean"?"LEAN":"MODEL SIDE"}: ${g.tot.side').replace('t:`BEST BET: ${T(g.pick)','t:`${g.tier==="Best Bet"?"BEST BET":g.tier==="Lean"?"LEAN":"MODEL SIDE"}: ${T(g.pick)')
+        # final score goes in the ledger on the new look
+        R('  if(g.final){c.font="40px Anton";','  if(g.final&&!sk){c.font="40px Anton";');R('  if(g.final){c.font="44px Anton";','  if(g.final&&!sk){c.font="44px Anton";')
+        fr='.push({t:`FINAL: ${T(g.a).abbr} ${g.final.ap} – ${T(g.h).abbr} ${g.final.hp}`,s:62});'
+        R('  if(gopt.rowMkt)rows.push(','  if(g.final&&SLK(c))rows'+fr+'\n  if(gopt.rowMkt)rows.push(');R('  if(gopt.rowMkt!==false)L.push(','  if(g.final&&SLK(c))L'+fr+'\n  if(gopt.rowMkt!==false)L.push(')
+        s=s.replace('RKR REED VS VEGAS: CHANCE','RKR VS VEGAS: CHANCE')
+        a=s.index('async function confTile(');b=s.index('\n}',a) if False else a+6000;t=s[a:b].replace('c.fillStyle=teamFill(c,n,x,y,w,h);','c.fillStyle=tileFill(c,n,x,y,w,h);',1).replace('c.fillStyle="rgba(10,12,18,.82)";c.fillRect(x,y+lh','c.fillStyle=SLK(c)?"rgba(4,7,12,.5)":"rgba(10,12,18,.82)";c.fillRect(x,y+lh',1)
+        m=re.search(r'c\.fillStyle="#fff";(c\.shadow[^;]*;)*c\.fill\(\);c\.restore\(\);c\.fillStyle="#111";',t);assert m,'confpill'
+        t=t[:m.start()]+'if(SLK(c)){c.restore();c.fillStyle="#fff"}else{'+m.group(0)+'}'+t[m.end():];s=s[:a]+t+s[b:]
+    if '/*SLK3*/' not in s:
+        assert s.count('const yr=new Date(g.k||Date.now()).getFullYear();')==2
+        s=s.replace('const yr=new Date(g.k||Date.now()).getFullYear();','const yr=(d=>d.getMonth()<6?d.getFullYear()-1:d.getFullYear())(new Date(g.k||Date.now()));')
+        R('kick2(`WEEK ${H.wk||""} · ODDS + PRODUCTION','kick2(`${wkN(H.wk||"").toUpperCase()} · ODDS + PRODUCTION')
+        R('cw=(W-128-30)/2,ch=WD?300:Math.min(420,H*.33);for(const [k,t] of [[0,g.a],[1,g.h]]){','cw=(W-128-30)/2,ch=WD?300:Math.min(420,H*.33);/*SLK3*/const sk=SLK(c);if(sk)await slDuo(c,g,64,top,W-128,ch,true);else for(const [k,t] of [[0,g.a],[1,g.h]]){')
+        R('  c.save();c.beginPath();c.arc(W/2,top+ch*.42,WD?54:60,0,7);','  if(!sk){c.save();c.beginPath();c.arc(W/2,top+ch*.42,WD?54:60,0,7);')
+        R('c.fillText(g.n?"VS":"@",W/2,top+ch*.42+17);','c.fillText(g.n?"VS":"@",W/2,top+ch*.42+17)}')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
