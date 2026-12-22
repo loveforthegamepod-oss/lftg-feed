@@ -1,10 +1,12 @@
 /* bowl availability: expected quarterbacks where the usual starter is out, and coaching-staff changes (data/avail.json, each with its source) */
 let AV=null,AVP=null;function avLoad(){if(!AVP)AVP=dfetch("data/avail.json",{cache:"no-store"}).then(r=>r&&r.ok?r.json():null).then(d=>{AV=d||{staff:{},qb:{}};return AV}).catch(()=>{AVP=null;return null});return AVP}
-const avStaff=t=>(AV&&AV.staff&&AV.staff[t])||[];
+/* the daily check writes into the injury report; use it when it is newer than the file */
+function avNow(){try{const x=S.injuries&&S.injuries.avail;if(x&&x.staff&&(!AV||!AV.u||x.u>AV.u))AV=x}catch(e){}return AV}
+const avStaff=t=>{avNow();return (AV&&AV.staff&&AV.staff[t])||[]};
 /* the quarterback expected to play: null when the usual starter is available */
-function avQB(t){try{const q=AV&&AV.qb&&AV.qb[t];if(!q)return null;const r=D2&&D2.teams&&D2.teams[t]&&D2.teams[t].s.find(x=>x[0]==="QB");if(r&&r[2][0]){const k=nk(r[2][0][0]);const p=injFor(t).L.find(x=>nk(x.n)===k);if(!p||!/^(Out|Doubtful)/.test(p.st))return null}return q}catch(e){return null}}
+function avQB(t){try{avNow();const q=AV&&AV.qb&&AV.qb[t];if(!q)return null;const r=D2&&D2.teams&&D2.teams[t]&&D2.teams[t].s.find(x=>x[0]==="QB");if(r&&r[2][0]){const k=nk(r[2][0][0]);const p=injFor(t).L.find(x=>nk(x.n)===k);if(!p||!/^(Out|Doubtful)/.test(p.st))return null}return q}catch(e){return null}}
 const avRole={HC:"Head coach",OC:"Offensive coordinator",DC:"Defensive coordinator"};
-function avLines(t){const L=avStaff(t).map(s=>({b:`${avRole[s.r]||s.r} ${s.n} ${s.w}`,d:s.b,s:s.s,u:s.url}));const q=avQB(t);if(q)L.unshift({b:`Quarterback: ${q.n.join(" or ")}`,d:q.note,s:q.s,u:q.url});return L}
+function avLines(t){const L=avStaff(t).map(s=>({b:`${avRole[s.r]||s.r} ${s.n} ${s.w}`,d:[s.b,s.r==="HC"&&AV.adj&&AV.adj.teams&&AV.adj.teams[t]?`Our line takes ${AV.adj.teams[t].pts} ${AV.adj.teams[t].pts===1?"point":"points"} off ${t} for this.`:""].filter(Boolean).join(". "),s:s.s,u:s.url}));const q=avQB(t);if(q)L.unshift({b:`Quarterback: ${q.n.join(" or ")}`,d:q.note,s:q.s,u:q.url});return L}
 function avBlock(g){const f=t=>{const L=avLines(t);return L.length?`<div><b>${esc(t)}</b>${L.map(x=>`<span><strong>${esc(x.b)}</strong>${x.d?`<br>${esc(x.d)}`:""} <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.s)}</a></span>`).join("")}</div>`:""};const h=f(g.a)+f(g.h);return h&&!g.done&&!g.final?`<div class="mpI mpA">${h}</div>`:""}
 /* ===== Matchup header + top-bar matchup preview (Dec 22, 2026) ===== */
 (function(){
