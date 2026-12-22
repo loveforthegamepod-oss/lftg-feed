@@ -96,7 +96,7 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
         i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
         aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
     css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')
-    aj=open('/home/claude/gameblocks/fx.js').read()+aj
+    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+aj
     # ---- speed (Dec 22): logos drawn ahead of time, pages built only when opened ----
     if '/*LZ*/' not in s:
         LJ=json.load(open('/home/claude/gameblocks/logos.json'))

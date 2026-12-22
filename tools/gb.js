@@ -83,7 +83,7 @@ function fill(b,t){const key=b.dataset.gb,m=key.split("|")[0],c=b.querySelector(
   if(t==="pr"){c.innerHTML=PROW[key]||"";return}
   const g=findGame(key.slice(m.length+1));if(!g){c.innerHTML='<p class="muted">This game isn\'t loaded right now.</p>';return}
   const props=()=>{if(!PPL)loadProps();return !!PP};
-  if(t==="ov"){const had=!!PP;c.innerHTML=(window.APPX?APPX.pickRow(g):"")+mxBody(g);if(!had&&!g.final){props();wait(b,"ov",()=>!!PP)}}
+  if(t==="ov"){const had=!!PP;const old=c.querySelector(".clip");c.innerHTML=(g.final||g.done?"":'<div class="clipS"></div>')+(window.APPX?APPX.pickRow(g):"")+mxBody(g);const cs=c.querySelector(".clipS");if(cs){if(old)cs.replaceWith(old);else if(window.CLIP)CLIP.mount(cs,g)}if(!had&&!g.final){props();wait(b,"ov",()=>!!PP)}}
   else if(t==="mu"){c.innerHTML=muCmp(g)+muBreakdown(g)+((g.tp||[]).length?`<h3 style="margin-top:14px">Talking points</h3><ul class="tp">${g.tp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+`<div style="margin-top:14px"><button type="button" class="btn" data-mxopen="${esc(gid(g))}">Open full matchup page</button></div>`}
   else if(t==="pl"){if(!D2||D2.loading)d2Load();const rdy=()=>!!PP&&!!D2&&!D2.loading;props();c.innerHTML=muPlayers(g);if(!rdy())wait(b,"pl",rdy)}
   else if(t==="sim")simUI(c,g)}
@@ -155,6 +155,6 @@ function simUI(c,g){if(!g||g.model==null){c.innerHTML='<p class="muted">The simu
   root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if("sshare" in b.dataset){if(window.APPX&&S1.R){S1.shareOne=S1.last==="one"&&!!S1.X;APPX.shareSim(g,S1,ad)}return}S1.last=b.dataset.n==="1"?"one":"many";if(b.dataset.n==="1")play();else if(b.dataset.n)many(true);else if("rs" in b.dataset){ad.m=ad.t=0;S1.X=null;simUI(c,g)}});
   root.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;ad[k]=+e.target.value;root.querySelector(".mt").innerHTML=mTxt();root.querySelector(".tt").innerHTML=tTxt();root.querySelector("[data-rs]").hidden=!(ad.m||ad.t);clearTimeout(simUI.t);simUI.t=setTimeout(()=>many(false),90)});
   if(!g.final&&(!PP||!D2||D2.loading)){if(!PPL)loadProps();if(!D2||D2.loading)d2Load();let n=0;const w=setInterval(()=>{if(!root.isConnected||++n>25)return clearInterval(w);if(PP&&D2&&!D2.loading){clearInterval(w);many(false)}},350)}}
-window.GBK={block:(g,m)=>card(g,m),props,propOpen,board,list,arc,arcList,simUI,run,one,means,rng,put};
+window.GBK={cols,parts,block:(g,m)=>card(g,m),props,propOpen,board,list,arc,arcList,simUI,run,one,means,rng,put};
 try{if(S.games&&S.games.length||S.board){renderBoard();renderMuList()}}catch(e){}
 })();
