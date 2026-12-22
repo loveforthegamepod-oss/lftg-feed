@@ -49,5 +49,5 @@ function extra(g,j,where){try{const c=j.header.competitions[0];const tv=(c.broad
 /* full matchup page: same block, under the clip */
 function page(g){if(isPre(g)){const e=(typeof ESPNEID!=="undefined"&&ESPNEID[String(g.id)])||null;const go=id=>fetch("https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event="+id).then(r=>r.ok?r.json():null).then(j=>{if(j&&location.hash==="#matchups")extra(g,j,"#muDetail")}).catch(()=>{});if(e)go(e);else setTimeout(()=>{const x=typeof ESPNEID!=="undefined"&&ESPNEID[String(g.id)];if(x)go(x)},4000)}avLoad().then(()=>{const b=document.querySelector("#muDetail .mubody");if(!b||b.querySelector(".mpAv"))return;const h=avBlock(g);if(h)b.insertAdjacentHTML("afterbegin",`<div class="mpAv">${sec("Quarterback and coaching changes",h)}</div>`)})}
 setTimeout(()=>avLoad(),1500);
-window.MUH={page,head,preview,isPre,extra,proj};
+window.MUH={page,head,preview,isPre,extra,proj,players};
 })();

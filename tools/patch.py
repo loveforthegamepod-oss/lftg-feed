@@ -91,7 +91,7 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
         s=s.replace('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ9S8726"></script>','<script>addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ9S8726";document.head.appendChild(s)})</script>')
         i=s.index('<script>/*GBJS*/');j=s.index('</script>',i)+9;s=s[:j]+'<script>/*APPJS*/</script>'+s[j:]
     import json
-    aj=open('/home/claude/gameblocks/app.js').read();qr=json.load(open('/home/claude/gameblocks/qr.json'));aj=aj.replace('/*QR*/""',json.dumps(qr['lf' if LF else 'rk']).replace('</','<\\/'))
+    aj=open('/home/claude/gameblocks/app.js').read().replace('/*SHARE*/',open('/home/claude/gameblocks/share.js').read());qr=json.load(open('/home/claude/gameblocks/qr.json'));aj=aj.replace('/*QR*/""',json.dumps(qr['lf' if LF else 'rk']).replace('</','<\\/'))
     if LF:
         i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
         aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
