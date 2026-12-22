@@ -1,5 +1,5 @@
 {
-"u": "2026-12-22T17:30:00Z",
+"u": "2026-12-22T17:50:00Z",
 "staff": {
 "Toledo": [
 {
@@ -427,6 +427,32 @@
 "note": "Bradley expected to start",
 "s": "VegasOdds",
 "url": "https://www.vegasodds.com/ncaaf/picks/first-responder-bowl/"
+}
+},
+"adj": {
+"week": 20,
+"rule": "Reed, Dec 22: 2.5 points off a team whose bowl is run by a new interim head coach; 1 point if the interim already coached 3+ games. Coordinators don't move the line.",
+"teams": {
+"UTSA": {
+"pts": 2.5,
+"why": "head coach Jeff Traylor left"
+},
+"New Mexico": {
+"pts": 2.5,
+"why": "head coach Jason Eck left"
+},
+"Louisiana Tech": {
+"pts": 2.5,
+"why": "head coach Sonny Cumbie left"
+},
+"Wake Forest": {
+"pts": 2.5,
+"why": "head coach Jake Dickert left"
+},
+"Baylor": {
+"pts": 1,
+"why": "interim head coach since October"
+}
 }
 }
 }
