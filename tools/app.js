@@ -136,7 +136,7 @@ async function shFan(){const R=fanTotals();const D=fanDocs().slice(-7).reverse()
 /*SHARE*/
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const gUrl=g=>BR.base+"?g="+encodeURIComponent(gid(g));
-function shareGame(id){const g=findGame(id);if(!g)return;const f=final(g);openShare({set:()=>gameSet(g)},slug(g.a+"-"+g.h)+".png",f?`Final: ${g.a} ${f.ap}, ${g.h} ${f.hp}.`:`${g.a} vs ${g.h}: our line is ${favN(g,g.model)}.`,gUrl(g))}
+function shareGame(id){const g=findGame(id);if(!g)return;const f=final(g);openShare({set:()=>gameSet2(g)},slug(g.a+"-"+g.h)+".png",f?`Final: ${g.a} ${f.ap}, ${g.h} ${f.hp}.`:`${g.a} vs ${g.h}: our line is ${favN(g,g.model)}.`,gUrl(g))}
 function shareSim(g,st,ad){if(st.shareOne&&st.X)openShare({set:()=>oneSet(g,st.X)},slug(g.a+"-"+g.h+"-simulated-game")+".png",`I simulated ${g.a} vs ${g.h}: ${st.X.a>st.X.h?g.a:g.h} wins ${Math.max(st.X.a,st.X.h)}–${Math.min(st.X.a,st.X.h)}. Run yours:`,gUrl(g));else openShare({set:()=>simSet(g,st.R,ad)},slug(g.a+"-"+g.h+"-simulation")+".png",`${g.a} vs ${g.h}, simulated ${st.R.N.toLocaleString("en-US")} times.`,gUrl(g))}
 
 /* ================= Beat Reed: everyone's picks ================= */
@@ -211,6 +211,6 @@ function vs(g){const h=document.querySelector("#muDetail .mh");if(!h||!g)return;
 function launch(){if(!standalone()||!FX.on())return;try{if(sessionStorage.rk_open)return;sessionStorage.rk_open=1}catch(e){}const t=MT&&S.teams&&S.teams[MT]?T(MT):null;heroGo=true;FX.wipe(t?t.c1:BR.c2,t?t.c2:BR.ac,t?lg(MT):"icon-192.png",()=>{HS="";home()},t?"":"rnd")}
 function view(v){if(LV!==v){if(LV!=null)light();if(v==="home")heroGo=LV!=null;LV=v;if(v==="home"&&heroGo)HS=""}if(v==="home")home();else if(v==="bracketsim")renderBk();else if(v==="app")appPage();const m=document.querySelector('nav.tabs a[data-ax="more"]');if(m)m.toggleAttribute("aria-current",!document.querySelector('nav.tabs a[aria-current][data-v="home"],nav.tabs a[aria-current][data-v="bets"],nav.tabs a[aria-current][data-v="board"],nav.tabs a[aria-current][data-v="news"]'))}
 let LA=0;function render(){deep();if(!LA&&RT().length&&allGames().length){LA=1;launch()}fgrade();const v=location.hash.slice(1);if($("v-home").classList.contains("on"))home();if(v==="bracketsim"&&!document.querySelector("#axShare[open]"))renderBk();if(v==="pickem"&&isViewer())beat()}
-window.APPX={_sh:{gameSet,simSet,oneSet},vs,view,render,beat,pickRow,shareSim,shareGame,bk,bkScore,setPick,addDuel,duelUrl,home};
+window.APPX={_sh:{gameSet,gameSet2,psim,recapData,simSet,oneSet},vs,view,render,beat,pickRow,shareSim,shareGame,bk,bkScore,setPick,addDuel,duelUrl,home};
 try{route();render()}catch(e){console.log(e)}
 })();
