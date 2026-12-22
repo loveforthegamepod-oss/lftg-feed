@@ -95,7 +95,11 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
     if LF:
         i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
         aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
-    css=css+open('/home/claude/gameblocks/app.css').read()
+    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')
+    aj=open('/home/claude/gameblocks/fx.js').read()+aj
+    if 'function syncRanks' not in s:
+        R('let rq=0;function renderAll(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{','/* games not played yet show the current overall rank and rating; finished games keep their pregame numbers */\nfunction syncRanks(){const R=(S.ratings&&S.ratings.rows)||[];if(!R.length)return;const M=new Map(R.map(r=>[r[1],r]));for(const L of [S.games,S.board&&S.board.games])for(const g of L||[]){if(!g||g.done||g.final||Date.parse(g.k)<=Date.now())continue;for(const [t,k] of [[g.a,"as"],[g.h,"hs"]]){const r=M.get(t);if(r&&g[k]&&g[k][0]!=null&&g[k][0]!==r[0]){g[k]=g[k].slice();g[k][0]=r[0];if(g[k][1]!=null)g[k][1]=r[3]}}}}\nlet rq=0;function renderAll(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{try{syncRanks()}catch(e){}')
+    if 'APPX.vs(' not in s: R('if(window.GBK&&$("muSim"))GBK.simUI($("muSim"),g);','if(window.APPX)APPX.vs(g);if(window.GBK&&$("muSim"))GBK.simUI($("muSim"),g);')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]

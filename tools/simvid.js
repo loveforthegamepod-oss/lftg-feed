@@ -207,7 +207,7 @@ function fxBuf(kind){const mk=(d,f)=>{const n=Math.floor(SR*d),a=new Float32Arra
   /* rain: 260 soft clicks that speed up with the balls */
   const n=Math.floor(SR*5),a=new Float32Array(n),r=rng("rain");for(let i=0;i<260;i++){const t0=.5+4*Math.pow(i/260,.62),j=Math.floor(t0*SR),f=900+r()*1500,g=.1+.08*r();for(let k=0;k<700&&j+k<n;k++)a[j+k]+=Math.sin(2*Math.PI*f*k/SR)*Math.exp(-k/130)*g}return a}
 const FXC={};
-async function mixdown(S,total){const O=new OfflineAudioContext(2,Math.ceil(SR*(total+.3)),SR);const lim=O.createDynamicsCompressor();lim.threshold.value=-7;lim.knee.value=5;lim.ratio.value=14;lim.attack.value=.002;lim.release.value=.12;lim.connect(O.destination);
+async function mixdown(S,total){const O=new OfflineAudioContext(2,Math.ceil(SR*(total+.3)),SR);const lim=O.createDynamicsCompressor();lim.threshold.value=-7;lim.knee.value=5;lim.ratio.value=14;lim.attack.value=.002;lim.release.value=.12;const out=O.createGain();out.gain.value=.84;lim.connect(out);out.connect(O.destination);
   const vg=O.createGain(),fg=O.createGain();vg.connect(lim);fg.connect(lim);const vo=S.some(s=>s.buf);fg.gain.value=vo?.42:.8;let acc=0;const play=(b,t,g,dst)=>{const n=O.createBufferSource();n.buffer=b;const q=O.createGain();q.gain.value=g;n.connect(q);q.connect(dst);n.start(Math.max(0,t))};
   const fx=(k,t,g)=>{let b=FXC[k];if(!b){const a=fxBuf(k);b=FXC[k]=O.createBuffer(1,a.length,SR);b.getChannelData(0).set(a)}play(b,t,g,fg)};
   S.forEach((s,i)=>{if(s.buf)play(s.buf,acc+VO_LEAD,1,vg);if(SV.sfx){for(const [t,k,g] of s.fx)if(t<s.d-.2)fx(k,acc+t,g);if(i<S.length-1)fx("wipe",acc+s.d-.3,.8)}acc+=s.d});return O.startRendering()}
