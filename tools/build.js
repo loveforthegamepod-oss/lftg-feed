@@ -5,7 +5,7 @@ let s=fs.readFileSync(SRC,'utf8');const h=x=>crypto.createHash('sha1').update(x)
 const put=(n,ext,body)=>{const f=`app-${n}-${h(body)}.${ext}`;fs.writeFileSync(OUT+'/'+f,body);made.push(f);return f};
 s=s.replace(/<style>([\s\S]*?)<\/style>/,(m,c)=>`<link rel="stylesheet" href="${put('css','css',esb.transformSync(c,{loader:'css',minify:true,target:['safari15','chrome100']}).code)}">`);
 const body=s.indexOf('<body');let i=0;const pre=[];
-s=s.slice(0,body)+s.slice(body).replace(/<script>([\s\S]*?)<\/script>/g,(m,c)=>{const nm=['main','fx','brand','blocks','shell','video'][i++]||('x'+i);const code=esb.transformSync(c,{loader:'js',minifyWhitespace:true,minifySyntax:true,minifyIdentifiers:true,charset:'utf8',target:'es2020'}).code;const f=put(nm,'js',code);pre.push(f);return `<script defer src="${f}"></script>`});
+s=s.slice(0,body)+s.slice(body).replace(/<script>([\s\S]*?)<\/script>/g,(m,c)=>{const nm=['main','fx','brand','blocks','shell','video'][i++]||('x'+i);const code=esb.transformSync(c,{loader:'js',minifyWhitespace:true,minifySyntax:true,minifyIdentifiers:!process.env.DBG,charset:'utf8',target:'es2020'}).code;const f=put(nm,'js',code);pre.push(f);return `<script defer src="${f}"></script>`});
 s=s.replace('</head>',`<link rel="preload" as="script" href="${pre[0]}"></head>`);
 fs.writeFileSync(OUT+'/index.html',s);
 /* keep the last build's files so a page opened before the update still works */
