@@ -1,6 +1,6 @@
 /* Build reedknapper.com/ratings from lftg-feed/reed.html (the source): small HTML + minified, versioned script and style files the phone can keep. */
 const fs=require('fs'),crypto=require('crypto');const esb=require('/tmp/bt/node_modules/esbuild');
-const SRC=process.argv[2]||'/home/claude/lftg-feed/reed.html',OUT=process.argv[3]||'/home/claude/reedknapper/ratings';
+const SRC=process.argv[2]||'/home/claude/lftg-feed/reed.html',OUT=process.argv[3]||'/home/claude/rkplain/ratings';
 let s=fs.readFileSync(SRC,'utf8');const h=x=>crypto.createHash('sha1').update(x).digest('hex').slice(0,10);const made=[];
 const put=(n,ext,body)=>{const f=`app-${n}-${h(body)}.${ext}`;fs.writeFileSync(OUT+'/'+f,body);made.push(f);return f};
 s=s.replace(/<style>([\s\S]*?)<\/style>/,(m,c)=>`<link rel="stylesheet" href="${put('css','css',esb.transformSync(c,{loader:'css',minify:true,target:['safari15','chrome100']}).code)}">`);

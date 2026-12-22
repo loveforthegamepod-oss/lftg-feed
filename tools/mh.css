@@ -45,3 +45,4 @@ body.gsim #gfxPrev,body.gsim #gfxSave,body.gsim #gfxEdit,body.gsim #pgBar,body.g
 .muSh{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px}.muSh svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #muBar.stuck{background:var(--paper)}
 #muBar+*:not(.mu){border-top:1px solid var(--line);border-radius:14px;margin-top:0}
+#stamp{line-height:1.45}#stamp>span:not(.stale){display:block;white-space:nowrap}
