@@ -5312,12 +5312,12 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-tkid]");if
 let BXID=null,BXT=null;const BXCAT=[["passing","Passing"],["rushing","Rushing"],["receiving","Receiving"],["defensive","Defense"],["interceptions","Interceptions"],["fumbles","Fumbles"],["kickReturns","Kick returns"],["puntReturns","Punt returns"],["kicking","Kicking"],["punting","Punting"]];
 function bxDlg(){let d=$("bxDlg");if(!d){d=document.createElement("dialog");d.id="bxDlg";d.className="bxdlg";d.innerHTML=`<div class="bxin"><button type="button" class="bxx" aria-label="Close">×</button><div id="bxBody"></div></div>`;document.body.appendChild(d);
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".bxx"))bxClose();const b=e.target.closest("[data-bxlive]");if(b){bxClose();LV.gid=b.dataset.bxlive;location.hash="#live";setTimeout(()=>{try{renderLive();const c_=document.querySelector(`.lbD[data-lvdd="${LV.gid}"]`);(c_?c_.closest(".lbC"):$("lvBoard")).scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}},250)}const m=e.target.closest("[data-bxmu]");if(m){bxClose();openMatchup(m.dataset.bxmu)}});
-  d.addEventListener("close",()=>{BXID=null;clearTimeout(BXT)})}return d}
+  d.addEventListener("close",()=>{if(d.open)return;/*BXRACE*/BXID=null;clearTimeout(BXT)})}return d}
 function bxClose(){const d=$("bxDlg");if(d&&d.open)d.close();BXID=null;clearTimeout(BXT)}
 async function bxOpen(id){const d=bxDlg();BXID=id;const g=allGames().find(x=>String(x.id)===id);if(!g)return;const pv=MUH.isPre(g);$("bxBody").innerHTML=pv?"":bxHead(g,null)+`<div class="status">Loading box score…</div>`;if(pv)MUH.preview(g,$("bxBody"));if(!d.open)try{d.showModal()}catch(e){d.setAttribute("open","")}bxLoad(id)}
 async function bxLoad(id){clearTimeout(BXT);const g=allGames().find(x=>String(x.id)===id);if(!g||BXID!==id)return;const eid=ESPNEID[id]||(ESPNL.g[id]&&ESPNL.g[id].eid);let j=null;
   if(eid)try{const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event="+eid+"&_="+Math.floor(Date.now()/15000),{cache:"no-store"});if(r.ok)j=await r.json()}catch(e){}
-  if(BXID!==id)return;if($("bxBody").querySelector(".mpTs")&&MUH.isPre(g)){if(j)MUH.extra(g,j);return}$("bxBody").innerHTML=bxHead(g,j)+bxBody(g,j);const st=j&&j.header&&j.header.competitions&&j.header.competitions[0].status.type;
+  /*PREK*/if(BXID!==id)return;const jp=j&&j.header&&j.header.competitions&&j.header.competitions[0].status.type.state;if($("bxBody").querySelector(".mpTs")&&MUH.isPre(g)&&(!jp||jp==="pre")){if(j)MUH.extra(g,j);if(Date.parse(g.k)-Date.now()<6e5)BXT=setTimeout(()=>bxLoad(id),30e3);return}$("bxBody").innerHTML=bxHead(g,j)+bxBody(g,j);const st=j&&j.header&&j.header.competitions&&j.header.competitions[0].status.type;
   if(st&&st.state==="in")BXT=setTimeout(()=>bxLoad(id),30e3)}
 function bxSide(g,j){const R=espnRev()||{};const c=j&&j.header&&j.header.competitions&&j.header.competitions[0];const o={};if(!c)return o;for(const x of c.competitors||[]){const n=R[String(x.team.id)]||(x.homeAway==="home"?g.h:g.a);o[n]=x}return {o,c}}
 function bxHead(g,j){const id=String(g.id);const S2=bxSide(g,j);const c=S2.c;const e=espnFresh()?ESPNL.g[id]:null;
@@ -5828,7 +5828,8 @@ function avBlock(g){const f=t=>{const L=avLines(t);return L.length?`<div><b>${es
 (function(){
 const logo=(n,c)=>{const t=T(n);let u=null;try{u=lg3(n)||smLogo(logoURL(n,false))}catch(e){}return `<span class="mhL ${c||""}" data-tm="${esc(n)}" title="${esc(n)} · open team center">${u?`<img src="${u}" alt="${esc(n)}" decoding="async">`:`<b>${esc(t.abbr)}</b>`}</span>`};
 const live=g=>{try{const e=typeof ESPNL!=="undefined"&&ESPNL.g[String(g.id)];return e&&!e.done?e:null}catch(e){return null}};
-const isPre=g=>!!g&&!g.done&&!g.final&&!live(g)&&!(Date.parse(g.k)<=Date.now());
+/* still a preview until the game is really under way: kickoffs run late, so allow 90 minutes past the listed time unless the score feed says it has started or ended */
+const isPre=g=>{if(!g||g.done||g.final||live(g))return false;try{const e=typeof ESPNL!=="undefined"&&ESPNL.g[String(g.id)];if(e&&e.done)return false}catch(e){}return!(Date.parse(g.k)+54e5<=Date.now())};
 /* projected score: blended margin (the site's projected winner) with the model total, never rounded to a tie */
 function proj(g){if(g.model==null)return null;const m=projH(g);let t=+(g.tot&&g.tot.model)||+(g.tot&&g.tot.cur);if(!t)return null;let h=Math.round((t-m)/2),a=Math.round((t+m)/2);if(h===a&&m){m<0?h++:a++}return{h,a,wh:m<0?projWP(g):m>0?1-projWP(g):.5}}
 const col=g=>{try{return GBK.cols(g.a,g.h)}catch(e){return[T(g.a).c1,T(g.h).c1]}};

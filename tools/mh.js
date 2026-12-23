@@ -12,7 +12,8 @@ function avBlock(g){const f=t=>{const L=avLines(t);return L.length?`<div><b>${es
 (function(){
 const logo=(n,c)=>{const t=T(n);let u=null;try{u=lg3(n)||smLogo(logoURL(n,false))}catch(e){}return `<span class="mhL ${c||""}" data-tm="${esc(n)}" title="${esc(n)} · open team center">${u?`<img src="${u}" alt="${esc(n)}" decoding="async">`:`<b>${esc(t.abbr)}</b>`}</span>`};
 const live=g=>{try{const e=typeof ESPNL!=="undefined"&&ESPNL.g[String(g.id)];return e&&!e.done?e:null}catch(e){return null}};
-const isPre=g=>!!g&&!g.done&&!g.final&&!live(g)&&!(Date.parse(g.k)<=Date.now());
+/* still a preview until the game is really under way: kickoffs run late, so allow 90 minutes past the listed time unless the score feed says it has started or ended */
+const isPre=g=>{if(!g||g.done||g.final||live(g))return false;try{const e=typeof ESPNL!=="undefined"&&ESPNL.g[String(g.id)];if(e&&e.done)return false}catch(e){}return!(Date.parse(g.k)+54e5<=Date.now())};
 /* projected score: blended margin (the site's projected winner) with the model total, never rounded to a tie */
 function proj(g){if(g.model==null)return null;const m=projH(g);let t=+(g.tot&&g.tot.model)||+(g.tot&&g.tot.cur);if(!t)return null;let h=Math.round((t-m)/2),a=Math.round((t+m)/2);if(h===a&&m){m<0?h++:a++}return{h,a,wh:m<0?projWP(g):m>0?1-projWP(g):.5}}
 const col=g=>{try{return GBK.cols(g.a,g.h)}catch(e){return[T(g.a).c1,T(g.h).c1]}};
