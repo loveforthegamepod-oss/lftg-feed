@@ -4,3 +4,4 @@
 #ypop .ypW{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;color:#e6edf3!important;text-decoration:none}.ypT{min-width:0;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ypB{flex:none;padding:10px 12px;border-radius:10px;background:#fff;color:#0d1117;font-weight:600;font-size:13px}.ypW:hover .ypB{background:#cfe6ff}
 @media(max-width:899px){#ypop{right:10px;bottom:calc(10px + var(--ypb,0px) + env(safe-area-inset-bottom));width:min(300px,calc(100vw - 20px))}}
 @media(prefers-reduced-motion:reduce){#ypop{transition:none}}@media print{#ypop{display:none}}
+body:has(#v-graphics.on) #ypop{display:none}

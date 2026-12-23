@@ -105,6 +105,10 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
         s=s.replace('<h1>My Team alerts</h1>','<h1>Alerts</h1>').replace('What happened with your team since you last looked.','News and line moves as they come in.')
         if 'id="alBell"' not in s: R('<div class="stamp" id="stamp">','<a id="alBell" href="#alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg><b hidden></b></a><div class="stamp" id="stamp">')
         aj=aj+'\n'+open('/home/claude/gameblocks/ytpop.js').read()
+        if '"simclip")return;function' not in s and '/*SCLIP*/' not in s: R('function queueBuild(ms){if(gsel==="simvid")return;','function queueBuild(ms){/*SCLIP*/if(gsel==="simvid"||gsel==="simclip")return;');R('async function build(quiet){if(gsel==="simvid")return;','async function build(quiet){if(gsel==="simvid"||gsel==="simclip")return;')
+        if 'data-v="whatif"' not in s:
+            R('  <a href="#predict" data-v="predict">','  <a href="#whatif" data-v="whatif"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>What if</a>\n  <a href="#predict" data-v="predict">')
+            R('Start here:</p><div class="wl">','Start here:</p><div class="wl"><a href="#whatif">What-if simulator<span>Bench a quarterback, add snow, rerun it</span></a>')
         i=aj.index('/*MBR*/');j=aj.index('/*MBREND*/');aj=aj[:i]+open('/home/claude/gameblocks/wc.js').read()+open('/home/claude/gameblocks/members.js').read()+aj[j:]
         if 'id="v-members"' not in s:
             V=lambda v,h,d,b:'<section class="view" id="v-'+v+'">\n    <h1>'+h+'</h1>\n    <p class="muted">'+d+'</p>\n    <div id="'+b+'"><div class="status">Loading…</div></div>\n  </section>\n\n  '
@@ -317,7 +321,7 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
-    sv=open('/home/claude/simvid/simvid.js').read();i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
+    sv=open('/home/claude/simvid/simvid.js').read()+('' if LF else open('/home/claude/gameblocks/clipx.js').read());i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
     open(p,'w').write(s)
     for m in re.findall(r'<script>(.*?)</script>',s,re.S):
         open('/tmp/c.js','w').write(m)

@@ -351,6 +351,6 @@ function opts(){const G=svGames();if(!G.some(g=>String(g.id)===String(SV.game)))
 function install(){if(typeof GT==="undefined"||typeof renderGfxOpts!=="function")return false;if(!GT.some(t=>t.k==="simvid"))GT.push({k:"simvid",n:"Sim video",d:"1,000 sims of a game, as a 9:16 video"});try{if(typeof SDEF!=="undefined"&&!SDEF.simvid)SDEF.simvid=["story"];if(typeof TDEF!=="undefined"&&!TDEF.simvid)TDEF.simvid=THEMES.lftg?"lftg":(TDEF.matchup||Object.values(TDEF)[0])}catch(e){}
   const orig=renderGfxOpts;window.renderGfxOpts=renderGfxOpts=function(soft){const p=document.getElementById("svPanel");const on=typeof gsel!=="undefined"&&gsel==="simvid";if(p)p.hidden=!on;document.body.classList.toggle("gsim",on);const b=document.getElementById("gfxBuild");if(b)b.hidden=on;if(on){if(soft&&document.activeElement&&document.getElementById("gfxOpts").contains(document.activeElement))return;return opts()}return orig.apply(this,arguments)};
   try{renderGfxTypes()}catch(e){}return true}
-window.SIMVID={words,starter,simulate,scenes,ctx,frame,prep,SV,mixdown};
+window.SIMVID={words,starter,simulate,scenes,ctx,frame,prep,SV,mixdown,encodeMP4};
 if(!install()){let n=0;const iv=setInterval(()=>{if(install()||++n>100)clearInterval(iv)},200)}
 })();
