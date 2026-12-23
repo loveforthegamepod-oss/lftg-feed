@@ -95,7 +95,7 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
     if LF:
         i=aj.index('const BR={');j=aj.index('/*BRAND*/');aj=aj[:i]+'const BR={name:"LFTG PERFORMANCE INDEX",site:"lftgcfb.app",handle:"@LFTGCFB",beat:"Beat the Model",c1:"#081040",c2:"#1534c4",ac:"#9fbcff",base:"https://lftgcfb.app/"};'+aj[j:]
         aj=aj.replace("const PICKNAME=\"Reed's Pick\"",'const PICKNAME="Best Bet"')
-    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()+open('/home/claude/gameblocks/lb.css').read()
+    css=css+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()+open('/home/claude/gameblocks/lb.css').read()+(open('/home/claude/gameblocks/field.css').read() if p.endswith('reed.html') else '')
     BRN='RKR' if p.endswith('reed.html') else 'LFTG'
     aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+open('/home/claude/gameblocks/lb.js').read()+aj
     # ---- speed (Dec 22): logos drawn ahead of time, pages built only when opened ----
