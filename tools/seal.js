@@ -1,5 +1,5 @@
 /* Seal the private add-on with the public key: node seal.js desk.js pub.json out.json. The access key is never needed here. */
-const {webcrypto:c}=require("crypto"),fs=require("fs"),esb=require("/tmp/bt/node_modules/esbuild");const u=b=>Buffer.from(b).toString("base64url");
+const {webcrypto:c}=require("crypto"),fs=require("fs"),esb=require("/home/claude/bt/node_modules/esbuild");const u=b=>Buffer.from(b).toString("base64url");
 (async()=>{const [src,pub,out]=process.argv.slice(2),P=JSON.parse(fs.readFileSync(pub)),A={name:"ECDH",namedCurve:"P-256"};const code=esb.transformSync(fs.readFileSync(src,"utf8"),{minify:true,charset:"utf8",target:"es2020"}).code;
 const e=await c.subtle.generateKey(A,true,["deriveBits"]),J=await c.subtle.exportKey("jwk",e.publicKey),R=await c.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:P.x,y:P.y},A,false,[]);const b=await c.subtle.deriveBits({name:"ECDH",public:R},e.privateKey,256);const k=await c.subtle.importKey("raw",await c.subtle.digest("SHA-256",b),"AES-GCM",false,["encrypt"]),iv=c.getRandomValues(new Uint8Array(12));
 fs.writeFileSync(out,JSON.stringify({x:P.x,y:P.y,ex:J.x,ey:J.y,iv:u(iv),c:u(await c.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(code)))}));console.log("sealed",fs.statSync(out).size)})();
