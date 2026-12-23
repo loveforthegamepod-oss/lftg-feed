@@ -20,7 +20,19 @@ if '/*HFX*/' not in s:
     R('<script>\n(async function(){','<script>/*HJS*/</script>\n<script>\n(async function(){')
     R('if(!r.ok)return;const D=(await r.json()).docs||{};','if(!r.ok)return;const D=(await r.json()).docs||{};try{window.homeSim(D)}catch(e){console.log(e)}')
     R('if(m.combined){document.getElementById("stBt").textContent=m.combined}','if(m.combined){document.getElementById("stBt").textContent=m.combined}\n    window.homeStats()')
+# social feeds (Dec 23): own X cards, TikTok player, Instagram profile + latest post
+if 'id="soX"' not in s:
+    R('Everything below updates on its own.','Tap like, reply or comment and it opens in that app, signed in as you.')
+    R('<iframe src="https://www.youtube.com/embed/videoseries?','<iframe id="ytF" src="https://www.youtube.com/embed/videoseries?enablejsapi=1&amp;')
+    i=s.index('<div class="feed x">')
+    k=s.rindex('</p></div>',0,i);s=s[:k]+'</p><a class="act" id="soY" href="https://www.youtube.com/@ReedKnapperCFB/videos" target="_blank" rel="noopener">Like or comment on YouTube</a></div>'+s[k+len('</p></div>'):]
+    i=s.index('<div class="feed x">');j=s.index('\n  </section>',i)+3
+    H=lambda c,n,u:f'<div class="feed {c}"><div class="fh"><b>{n}</b><a href="{u}" target="_blank" rel="noopener">Follow</a></div>'
+    s=s[:i]+'</div>\n    <div class="soc">\n      '+H('x','X','https://x.com/ReedKnapperCFB')+'<div id="soX" tabindex="0" role="region" aria-label="Latest posts on X"></div></div>\n      '+H('tt','TikTok','https://www.tiktok.com/@reedknappercfb')+'<div class="ttv" id="soT"></div><a class="act" id="soTl" href="https://www.tiktok.com/@reedknappercfb" target="_blank" rel="noopener">Like or comment on TikTok</a><div class="ttn" id="soTn" role="group" aria-label="Pick a video"></div></div>\n      '+H('ig','Instagram','https://www.instagram.com/reedknappercfb/')+'<div class="igg"><iframe src="https://www.instagram.com/reedknappercfb/embed/" title="Instagram profile: latest posts" loading="lazy" scrolling="no"></iframe></div><div class="igp" id="soIp"></div><a class="act" id="soIl" href="https://www.instagram.com/reedknappercfb/" target="_blank" rel="noopener">Like or comment on Instagram</a></div>\n    </div>\n  '+s[j:]
+    s=re.sub(r'<script async src="https://platform\.twitter\.com/widgets\.js"[^>]*></script>\s*','',s);s=re.sub(r'<script async src="https://www\.tiktok\.com/embed\.js"></script>\s*','',s)
+    i=s.index('<script>\n/* feed fallbacks');j=s.index('</script>',i);s=s[:i]+'<script>/*SOC*/'+s[j:]
+i=s.index('<script>/*SOC*/');j=s.index('</script>',i);s=s[:i]+'<script>/*SOC*/\n'+open(D+'homesocial.js').read().replace('/*SOCIAL*/null',open(D+'social.json').read().strip().replace('</','<\\/'))+s[j:]
 fx=open(D+'fx.css').read().split('/*SITE*/')[0].replace('/* site only from here */','')
-i=s.index('/*HFX*/');j=s.index('/*HFXEND*/');s=s[:i]+'/*HFX*/\n'+fx+open(D+'home.css').read()+s[j:]
+i=s.index('/*HFX*/');j=s.index('/*HFXEND*/');s=s[:i]+'/*HFX*/\n'+fx+open(D+'home.css').read()+open(D+'field.css').read()+open(D+'homesocial.css').read()+s[j:]
 i=s.index('<script>/*HJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*HJS*/\n'+open(D+'fx.js').read()+open(D+'home.js').read()+s[j:]
 open(P,'w').write(s)
