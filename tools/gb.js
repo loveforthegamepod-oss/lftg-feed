@@ -12,7 +12,7 @@ const sline=(g,m)=>m==null?"—":nick(m>0?g.a:g.h,m);
 
 /* ---------- one block ---------- */
 function shell(key,g,o){const [c1,c2]=cols(g.a,g.h);
-  return `<article class="gb" data-gb="${esc(key)}" style="--gc1:${c1};--gc2:${c2}"><button type="button" class="gbh" aria-expanded="false"><span class="gbTop"><span>${o.when}</span><span class="gbTags">${o.tags||""}</span></span>${o.bowl?`<span class="gbBowl">${esc(shortBowl(o.bowl))}</span>`:""}${o.rows}${o.foot||""}<span class="gbGo"><span class="gbo">${o.go}</span><span class="gbx">Close</span><i></i></span></button><div class="gbp" hidden></div></article>`}
+  return `<article class="gb" data-gb="${esc(key)}" style="--gc1:${c1};--gc2:${c2}"><button type="button" class="gbh"${FULL&&key.startsWith("games|")?"":' aria-expanded="false"'}><span class="gbTop"><span>${o.when}</span><span class="gbTags">${o.tags||""}</span></span>${o.bowl?`<span class="gbBowl">${esc(shortBowl(o.bowl))}</span>`:""}${o.rows}${o.foot||""}<span class="gbGo"><span class="gbo">${o.go}</span><span class="gbx">Close</span><i></i></span></button><div class="gbp" hidden></div></article>`}
 function teamRow(t,rec,right,cls){return `<span class="gbT ${cls||""}">${badge(t)}<span class="nm">${esc(t)}${rec?`<small>${esc(rec)}</small>`:""}</span>${right}</span>`}
 function card(g,mode){const e=(()=>{try{return espnFresh()&&ESPNL.g[String(g.id)]}catch(x){return null}})()||null;const f=g.final||{};
   const fin=!!g.done||!!(e&&e.done),live=!fin&&!!e;const as=g.done?f.ap:e?e.as:null,hs=g.done?f.hp:e?e.hs:null;
@@ -26,7 +26,7 @@ function card(g,mode){const e=(()=>{try{return espnFresh()&&ESPNL.g[String(g.id)
   if(mode==="board"){foot=`<span class="gbN"><span><b>RKR line</b>${esc(sline(g,g.model))}</span><span><b>Market</b>${esc(sline(g,g.mkt))}</span>${g.tot?`<span><b>Total</b>${hfv(g.tot.model)}${g.tot.cur!=null?` vs ${hfs(g.tot.cur)}`:""}</span>`:"<span></span>"}</span>`}
   else{const tp=(g.tp||[])[0];foot=tp?`<span class="gbTp">${esc(tp)}</span>`:`<span class="gbN"><span><b>RKR line</b>${esc(sline(g,g.model))}</span><span><b>Market</b>${esc(sline(g,g.mkt))}</span><span></span></span>`}
   const when=live?liveTag(g):esc(TIME(g.k))+(g.n&&!g.bowl?" · neutral":"");const rv=rivOf(g.a,g.h)?rivTag(g.a,g.h):"";
-  return shell(mode+"|"+gid(g),g,{when,tags:rv+tags.join(""),bowl:g.bowl,rows,foot,go:fin?"Box score &amp; insight":"Insight &amp; simulator"})}
+  return shell(mode+"|"+gid(g),g,{when,tags:rv+tags.join(""),bowl:g.bowl,rows,foot,go:FULL&&mode==="games"?"Full matchup":fin?"Box score &amp; insight":"Insight &amp; simulator"})}
 
 /* ---------- lists under dates ---------- */
 function grouped(L,html){let out="",d=null,buf=[];const flush=()=>{if(buf.length)out+=`<div class="gbDay"><b>${esc(d)}</b><span>${buf.length} game${buf.length===1?"":"s"}</span></div><div class="gbGrid">${buf.join("")}</div>`;buf=[]};
@@ -87,7 +87,11 @@ function fill(b,t){const key=b.dataset.gb,m=key.split("|")[0],c=b.querySelector(
   else if(t==="mu"){c.innerHTML=muCmp(g)+muBreakdown(g)+((g.tp||[]).length?`<h3 style="margin-top:14px">Talking points</h3><ul class="tp">${g.tp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+`<div style="margin-top:14px"><button type="button" class="btn" data-mxopen="${esc(gid(g))}">Open full matchup page</button></div>`}
   else if(t==="pl"){if(!D2||D2.loading)d2Load();const rdy=()=>!!PP&&!!D2&&!D2.loading;props();c.innerHTML=muPlayers(g);if(!rdy())wait(b,"pl",rdy)}
   else if(t==="sim")simUI(c,g)}
-document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest(".gbh");if(x){const b=x.parentElement;b.classList.contains("open")?hide(b):show(b);return}
+/* on the Games page a tap goes straight to the full matchup; the phone's back button returns to the same spot in the list */
+const FULL=typeof REEDBRAND!=="undefined"&&REEDBRAND;let muY=0;
+function closeMu(){const d=$("muDetail");if(!d||d.hidden)return;d.hidden=true;$("muIndex").hidden=false;renderMuList();requestAnimationFrame(()=>scrollTo({top:muY,behavior:"instant"}))}
+if(FULL){addEventListener("popstate",()=>{if(!(history.state&&history.state.mu)&&location.hash==="#matchups")closeMu()});document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#muBack")&&history.state&&history.state.mu){e.preventDefault();e.stopImmediatePropagation();history.back()}},true)}
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest(".gbh");if(x&&FULL&&x.closest("#muList")){muY=scrollY;history.pushState({mu:1},"",location.href);openMatchup(x.parentElement.dataset.gb.slice(6));scrollTo({top:0,behavior:"instant"});return}if(x){const b=x.parentElement;b.classList.contains("open")?hide(b):show(b);return}
   const t=e.target.closest&&e.target.closest("[data-gbt]");if(t){const b=t.closest(".gb");TAB[b.dataset.gb]=t.dataset.gbt;b.querySelectorAll("[data-gbt]").forEach(y=>y.setAttribute("aria-selected",y===t?"true":"false"));fill(b,t.dataset.gbt)}});
 
 /* ---------- simulator ----------

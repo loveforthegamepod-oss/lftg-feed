@@ -45,3 +45,4 @@ nav.tabs a[data-v="home"]{position:relative}.alN{position:absolute;top:2px;left:
 .dft .dfb b{color:#fff}.dft .fso a{color:#e6edf3}.dft .fso a:hover{color:#0d1117}.dfp{margin-left:14px}
 header .brand .mark{flex:none}@media(max-width:420px){#alBell{width:40px;height:44px}header .hrow{gap:8px}}
 .dft .fso a,.dft .dfb b{color:#e6edf3!important}.dft .fso a:hover{color:#0d1117!important}
+#muList .gbGo i{transform:rotate(-45deg)!important}
