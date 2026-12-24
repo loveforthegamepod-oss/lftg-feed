@@ -32,3 +32,6 @@
 .lbP ol{list-style:none;margin:0 0 8px;padding:0}.lbP li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.lbP li p{margin:3px 0 0;font-size:14px;line-height:1.45;max-width:75ch}.lbPm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:13px;color:var(--muted)}.lbPm b{color:var(--ink);font-weight:600}.lbPm em{font-style:normal;font-weight:600;color:var(--good)}.lbSw{margin-left:auto;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .lbP li.sc{background:color-mix(in srgb,var(--good) 10%,transparent);margin:0 -10px;padding:9px 10px;border-radius:8px}.lbP li.to{background:color-mix(in srgb,var(--red) 13%,transparent);margin:0 -10px;padding:9px 10px;border-radius:8px}.lbP li.qt{padding:6px 0}.lbP li.qt p{font-size:13px;color:var(--muted)}.lbP li.nw{animation:lbNew 1.8s ease-out}@keyframes lbNew{0%{background:color-mix(in srgb,var(--accent) 30%,transparent)}}
 .lbPa{margin:10px 0 0}.lbPn,.lbPe{margin:12px 0 0;font-size:13px;color:var(--muted)}@media (prefers-reduced-motion:reduce){.lbP li.nw{animation:none}}
+
+.lbGx{margin-top:8px}
+.jbG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}.jbG input,.jbG select{width:100%;box-sizing:border-box}#jbBox{margin-bottom:6px}#jbBox .controls{align-items:center}

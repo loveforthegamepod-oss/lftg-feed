@@ -318,10 +318,12 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
         s,n=re.subn(r'; totals have a long upper tail, so overs are watch-only\)',')',s);assert n==1,n
         s,n=re.subn(r'leave value on the under\.":"; a slow start doesn\'t make the over a bet by itself: overs are watch-only\."',r'often come back down.":"; a slow start doesn\'t make the over a bet by itself."',s);assert n==1,n
         R('ESPNBOX[gid]={u:Date.now(),tm,pl}}','ESPNBOX[gid]={u:Date.now(),tm,pl,dr:window.LBD?LBD.parse(j,g,R):null}}')
+    if not LF and '/*LIVEBET*/' not in s:
+        R('if(gsel==="slate")return gSlate(c);','/*LIVEBET*/if(gsel==="livebet")return gLiveBet(c);if(gsel==="slate")return gSlate(c);')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
-    sv=open('/home/claude/simvid/simvid.js').read()+('' if LF else open('/home/claude/gameblocks/clipx.js').read());i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
+    sv=open('/home/claude/simvid/simvid.js').read()+('' if LF else open('/home/claude/gameblocks/clipx.js').read()+open('/home/claude/gameblocks/jump.js').read());i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
     open(p,'w').write(s)
     for m in re.findall(r'<script>(.*?)</script>',s,re.S):
         open('/tmp/c.js','w').write(m)
