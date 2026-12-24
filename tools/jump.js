@@ -89,6 +89,6 @@ const cb=capBuild;window.capBuild=capBuild=function(){if(gsel!=="livebet")return
   const x=[h,"",b+(pr?` (${pr})`:""),sc,wy,"",q,["#CFB",...tg].join(" ")].filter((z,i,A)=>z||(i&&A[i-1])).join("\n");
   return{x:x.slice(0,280),ig:[h,"",`My bet: ${b}${pr?` (${pr})`:""}`,`Score when I bet it: ${sc}`,wy,"","Live lines move fast, so check your number. For entertainment. 21+, bet responsibly.","",q,"",["#CFB","#CollegeFootball","#LiveBetting",...tg].join(" ")].filter((z,i,A)=>z||(i&&A[i-1])).join("\n")}};
 /* from the Live board: "Make graphic" under a spread or total */
-window.LBET={open(id,t){pick(id,t==="total"?"tt":"sp");gsel="livebet";["title","kicker","sub"].forEach(k=>gopt[k]="");location.hash="#graphics";setTimeout(()=>{try{renderGfxTypes();renderGfxOpts();renderStyle();build()}catch(e){}},80)},get J(){return J},pick};
+window.LBET={open(id,t){pick(id,t==="total"?"tt":"sp");gsel="livebet";["title","kicker","sub"].forEach(k=>gopt[k]="");location.hash="#graphics";setTimeout(()=>{try{renderGfxTypes();renderGfxOpts();renderStyle();build()}catch(e){}},80)},get J(){return J},pick,snap(){const g=game(),t=g&&betTxt(g);if(!t||num(J.as)==null||num(J.hs)==null)return null;return{gid:J.gid,a:g.a,h:g.h,bowl:g.bowl||"",t:J.t,side:J.side,line:J.line,odds:J.odds,u:J.u,bk:J.bk,as:J.as,hs:J.hs,clk:J.clk,ts:J.ts,txt:t,oddT:oddT(),unitT:unitT()}}};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lbgfx]");if(b){const [id,t]=b.dataset.lbgfx.split("|");LBET.open(id,t)}},true);
 try{renderGfxTypes()}catch(e){}})();

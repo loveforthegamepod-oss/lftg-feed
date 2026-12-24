@@ -113,7 +113,10 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
         if 'id="v-members"' not in s:
             V=lambda v,h,d,b:'<section class="view" id="v-'+v+'">\n    <h1>'+h+'</h1>\n    <p class="muted">'+d+'</p>\n    <div id="'+b+'"><div class="status">Loading…</div></div>\n  </section>\n\n  '
             s=s.replace('<section class="view" id="v-app">',V('members','Your tools','Four ways to work with the numbers yourself.','mbBody')+V('whatif','What-if simulator','Change the lineup, the weather or the field and rerun the game.','wiBody')+V('mybets','Bet tracker','Your own bets, graded and checked against the closing line.','mbtBody')+V('changes','What changed','Every line move, newest first.','chBody')+V('alerts','Alerts','News and line moves as they come in.','alBody')+'<section class="view" id="v-app">',1)
-    css=css+(open('/home/claude/gameblocks/members.css').read()+open('/home/claude/gameblocks/ytpop.css').read()+'@media(max-width:899px){body{--ypb:64px}}' if not LF else '')+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()+open('/home/claude/gameblocks/lb.css').read()+(open('/home/claude/gameblocks/field.css').read() if p.endswith('reed.html') else '')
+    if not LF and 'id="v-missing"' not in s:
+        V=lambda v,h,d,b:'<section class="view" id="v-'+v+'">\n    <h1>'+h+'</h1>\n    <p class="muted">'+d+'</p>\n    <div id="'+b+'"><div class="status">Loading…</div></div>\n  </section>\n\n  '
+        s=s.replace('<section class="view" id="v-app">',V('missing','Who’s missing','How many points each bowl team loses to opt-outs, the portal and injuries.','msBody')+V('whymove','Why it moved','From full strength to today’s line, one step at a time.','wmBody')+V('bragging','Bragging rights','Bowl season standings by conference.','bgBody')+V('lucky','Lucky or good','Who won more than they earned, and who deserved better.','lkBody')+V('blind','Blind résumé','Two teams, no names. Which one had the better season?','blBody')+'<section class="view" id="v-app">',1)
+    css=css+(open('/home/claude/gameblocks/feat.css').read()+open('/home/claude/gameblocks/members.css').read()+open('/home/claude/gameblocks/ytpop.css').read()+'@media(max-width:899px){body{--ypb:64px}}' if not LF else '')+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()+open('/home/claude/gameblocks/lb.css').read()+(open('/home/claude/gameblocks/field.css').read() if p.endswith('reed.html') else '')
     BRN='RKR' if p.endswith('reed.html') else 'LFTG'
     aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+open('/home/claude/gameblocks/lb.js').read()+aj
     # ---- speed (Dec 22): logos drawn ahead of time, pages built only when opened ----
@@ -318,12 +321,13 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
         s,n=re.subn(r'; totals have a long upper tail, so overs are watch-only\)',')',s);assert n==1,n
         s,n=re.subn(r'leave value on the under\.":"; a slow start doesn\'t make the over a bet by itself: overs are watch-only\."',r'often come back down.":"; a slow start doesn\'t make the over a bet by itself."',s);assert n==1,n
         R('ESPNBOX[gid]={u:Date.now(),tm,pl}}','ESPNBOX[gid]={u:Date.now(),tm,pl,dr:window.LBD?LBD.parse(j,g,R):null}}')
+    if not LF and '/*LIVEBET*/if(gsel' in s: R('/*LIVEBET*/if(gsel','/*LIVEBET*/if(window.FEAT&&FEAT.pages[gsel]||gsel==="cashed")return gFeat(gsel,c);if(gsel')
     if not LF and '/*LIVEBET*/' not in s:
-        R('if(gsel==="slate")return gSlate(c);','/*LIVEBET*/if(gsel==="livebet")return gLiveBet(c);if(gsel==="slate")return gSlate(c);')
+        R('if(gsel==="slate")return gSlate(c);','/*LIVEBET*/if(window.FEAT&&FEAT.pages[gsel]||gsel==="cashed")return gFeat(gsel,c);if(gsel==="livebet")return gLiveBet(c);if(gsel==="slate")return gSlate(c);')
     i=s.index('<script>/*APPJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*APPJS*/\n'+aj+s[j:]
     i=s.index('/*GBCSS*/');j=s.index('/*GBCSSEND*/');s=s[:i]+'/*GBCSS*/\n'+css+s[j:]
     i=s.index('<script>/*GBJS*/');j=s.index('</script>',i);s=s[:i]+'<script>/*GBJS*/\n'+js+s[j:]
-    sv=open('/home/claude/simvid/simvid.js').read()+('' if LF else open('/home/claude/gameblocks/clipx.js').read()+open('/home/claude/gameblocks/jump.js').read());i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
+    sv=open('/home/claude/simvid/simvid.js').read()+('' if LF else open('/home/claude/gameblocks/clipx.js').read()+open('/home/claude/gameblocks/jump.js').read()+open('/home/claude/gameblocks/feat.js').read());i=s.index('<script>/* ===== Sim video (Dec 19');j=s.index('</script>',i);s=s[:i]+'<script>'+sv+s[j:]
     open(p,'w').write(s)
     for m in re.findall(r'<script>(.*?)</script>',s,re.S):
         open('/tmp/c.js','w').write(m)
