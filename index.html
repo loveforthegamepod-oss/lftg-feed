@@ -1308,7 +1308,7 @@ function applyLogoCls(){const d=document.documentElement;d.classList.toggle("lg-
 function shade(h,p){h=String(h).replace("#","");if(h.length<6)return "#"+h;const n=[0,2,4].map(i=>parseInt(h.substr(i,2),16));const r=n.map(v=>Math.round(p<0?v*(1+p):v+(255-v)*p));return "#"+r.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,"0")).join("")}
 const hfv=v=>{const r=Math.round(Math.abs(+v)*2)/2;return r%1?r.toFixed(1):String(r)},hfs=v=>v==null||v===""||isNaN(+v)?v:(+v<0?"−":"")+hfv(v),favTxt=(g,m)=>m==null?"—":Math.round(Math.abs(m)*2)===0?"Pick'em":m>0?`${g.a} −${hfv(m)}`:`${g.h} −${hfv(m)}`;
 const isLive=g=>!g.done&&(!g.k||new Date(g.k).getTime()>Date.now());
-let AGC=null;function allGames(){if(AGC&&AGC[0]===S.games&&AGC[1]===S.board)return AGC[2].slice();const L=allGames0();AGC=[S.games,S.board,L];Promise.resolve().then(()=>{AGC=null});return L.slice()}
+/* true closing lines (DraftKings, via ESPN) for Dec 23-24 bowls whose saved line was hours old: the Mac mini was offline */const VCL={401874412:6.5,401874413:-9.5,401915245:-1.5,401874414:1.5,401874415:1.5,401874416:-7};let AGC=null;function allGames(){if(AGC&&AGC[0]===S.games&&AGC[1]===S.board)return AGC[2].slice();const L=allGames0();AGC=[S.games,S.board,L];Promise.resolve().then(()=>{AGC=null});return L.slice()}
 /*G5*/
 /* bowl and playoff games arrive with no upset numbers: work them out with the same formula the weekly pipeline uses.
    No "Alert" tier here, because the postseason has no official picks. Finished games are left alone. */
@@ -5478,7 +5478,7 @@ renderGfxTypes();renderGfxOpts();
   try{DB.doc("live/log").onSnapshot(snap=>{const d=dat(snap);if(LVT||LVSAVING)return;let loc=null;if(!PUB)try{loc=JSON.parse(localStorage.getItem("lftgLiveLog")||"null")}catch(e){}const m=PUB?(d&&d.bets?JSON.parse(JSON.stringify(d)):{bets:[]}):lvMerge(d,loc);const extra=!PUB&&m.bets.length>((d&&d.bets)||[]).length;LVLOG=m;try{renderLiveLog()}catch(e){}if(extra){lvMsg("Syncing bets saved on this device…");lvSave()}},()=>{})}catch(e){}
   try{DB.collection("pickem").onSnapshot(snap=>{const docs=Array.isArray(snap)?snap:(snap&&snap.docs)||[];docs.map(d=>dat(d)||d).forEach(x=>{if(x&&x.wk!=null){const k=pkKey(x.wk);if(!(pkT&&k===pkKey(pkWk())))PK[k]=x}});try{renderPickem()}catch(e){}},()=>{})}catch(e){}
   try{DB.collection("depth").onSnapshot(snap=>{const docs=Array.isArray(snap)?snap:(snap&&snap.docs)||[];S.depth={};docs.map(d=>dat(d)||d).forEach(x=>{if(x&&x.team)S.depth[x.team]=x});renderTeams()},()=>{})}catch(e){}
-  try{DB.collection("games").onSnapshot(snap=>{const docs=Array.isArray(snap)?snap:(snap&&snap.docs)||[];S.games=docs.map(d=>dat(d)||d).filter(x=>x&&x.a);clearTimeout(timer);renderAll()},err=>{})}catch(e){}
+  try{DB.collection("games").onSnapshot(snap=>{const docs=Array.isArray(snap)?snap:(snap&&snap.docs)||[];/*VCL*/S.games=docs.map(d=>dat(d)||d).filter(x=>x&&x.a).map(g=>{const v=VCL[g.id];return v==null||!g.done||g.mkt===v?g:Object.assign({},g,{mkt:v,mv:g.open==null?g.mv:Math.round((v-g.open)*10)/10})});clearTimeout(timer);renderAll()},err=>{})}catch(e){}
 })();
 
 /* Type-to-search boxes: every <select> becomes a searchable box; the hidden select keeps the value so existing logic is unchanged */

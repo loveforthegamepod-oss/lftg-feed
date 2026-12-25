@@ -334,6 +334,9 @@ function teamFill(c,n,x,y,w,h){if(geoOn()&&w>0&&h>0&&w<4000&&h<4000)return geoTi
         s,n=re.subn(r'; totals have a long upper tail, so overs are watch-only\)',')',s);assert n==1,n
         s,n=re.subn(r'leave value on the under\.":"; a slow start doesn\'t make the over a bet by itself: overs are watch-only\."',r'often come back down.":"; a slow start doesn\'t make the over a bet by itself."',s);assert n==1,n
         R('ESPNBOX[gid]={u:Date.now(),tm,pl}}','ESPNBOX[gid]={u:Date.now(),tm,pl,dr:window.LBD?LBD.parse(j,g,R):null}}')
+    if '/*VCL*/' not in s:
+        R('S.games=docs.map(d=>dat(d)||d).filter(x=>x&&x.a);','/*VCL*/S.games=docs.map(d=>dat(d)||d).filter(x=>x&&x.a).map(g=>{const v=VCL[g.id];return v==null||!g.done||g.mkt===v?g:Object.assign({},g,{mkt:v,mv:g.open==null?g.mv:Math.round((v-g.open)*10)/10})});')
+        R('let AGC=null;function allGames(){','/* true closing lines (DraftKings, via ESPN) for Dec 23-24 bowls whose saved line was hours old: the Mac mini was offline */const VCL={401874412:6.5,401874413:-9.5,401915245:-1.5,401874414:1.5,401874415:1.5,401874416:-7};let AGC=null;function allGames(){')
     s=s.replace('window.FEAT&&FEAT.pages[gsel]||gsel==="cashed"','window.FEAT&&FEAT.gfx[gsel]')
     if not LF and '/*LIVEBET*/if(gsel' in s: R('/*LIVEBET*/if(gsel','/*LIVEBET*/if(window.FEAT&&FEAT.gfx[gsel])return gFeat(gsel,c);if(gsel')
     if not LF and '/*LIVEBET*/' not in s:
