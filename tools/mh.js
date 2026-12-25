@@ -17,11 +17,11 @@ const isPre=g=>{if(!g||g.done||g.final||live(g))return false;try{const e=typeof 
 /* projected score: blended margin (the site's projected winner) with the model total, never rounded to a tie */
 function proj(g){if(g.model==null)return null;const m=projH(g);let t=+(g.tot&&g.tot.model)||+(g.tot&&g.tot.cur);if(!t)return null;let h=Math.round((t-m)/2),a=Math.round((t+m)/2);if(h===a&&m){m<0?h++:a++}return{h,a,wh:m<0?projWP(g):m>0?1-projWP(g):.5}}
 const col=g=>{try{return GBK.cols(g.a,g.h)}catch(e){return[T(g.a).c1,T(g.h).c1]}};
-function head(g,o){o=o||{};const f=g.final,L=!f&&live(g),[ca,ch]=col(g),p=isPre(g)?proj(g):null;const S=(n,st,cf,x)=>{const sc=f?f[x]:L?(x==="ap"?L.as:L.hs):null,ot=f?f[x==="ap"?"hp":"ap"]:null;
-    return `<div class="mhT mh${x==="ap"?"A":"H"}">${logo(n)}<div class="mhI"><div class="mhN">${esc(n)}</div><div class="mhR">${st[0]?`<b>#${st[0]}</b>`:""}${st[2]?`<span>${esc(st[2])}</span>`:""}${o.small||!cf?"":cchip(cf)}</div></div>${sc!=null?`<div class="mhS${f&&+sc<+ot?" lo":""}">${esc(String(sc))}</div>`:""}</div>`};
+function head(g,o){o=o||{};const f=g.final,L=!f&&live(g),[ca,ch]=col(g),p=isPre(g)?proj(g):null;const PT=x=>f?f[x]:L?(x==="ap"?L.as:L.hs):null,HS=PT("ap")!=null&&PT("hp")!=null,lo=(x,y)=>f&&+f[x]<+f[y]?" lo":"";const S=(n,st,cf,x)=>{
+    return `<div class="mhT mh${x==="ap"?"A":"H"}">${logo(n)}<div class="mhI"><div class="mhN">${esc(n)}</div><div class="mhR">${st[0]?`<b>#${st[0]}</b>`:""}${st[2]?`<span>${esc(st[2])}</span>`:""}${o.small||!cf?"":cchip(cf)}</div></div></div>`};
   const when=f?"Final":L?(L.det||"Live"):kick(g.k);const lg=n=>{let u=null;try{u=lg3(n)||smLogo(logoURL(n,false))}catch(e){}return u?`<img class="mhW" src="${u}" alt="" aria-hidden="true" decoding="async">`:""};
-  return `<div class="mh${o.small?" sm":""}" style="--a:${T(g.a).c1};--h:${T(g.h).c1};--ca:${ca};--ch:${ch}"><div class="mhP"><i class="mhBA">${lg(g.a)}</i><i class="mhBH">${lg(g.h)}</i><i class="mhD"></i>
-   ${S(g.a,g.as||[],g.ac,"ap")}<div class="mhC"><span class="mhV">${g.n?"VS":"AT"}</span><b>${esc(when)}</b></div>${S(g.h,g.hs||[],g.hc,"hp")}</div>
+  return `<div class="mh${o.small?" sm":""}${HS?" sc":""}" style="--a:${T(g.a).c1};--h:${T(g.h).c1};--ca:${ca};--ch:${ch}"><div class="mhP"><i class="mhBA">${lg(g.a)}</i><i class="mhBH">${lg(g.h)}</i><i class="mhD"></i>
+   ${S(g.a,g.as||[],g.ac,"ap")}${HS?`<div class="mhC"><span class="mhS${lo("ap","hp")}">${esc(String(PT("ap")))}</span><b class="${f?"":"lv"}">${esc(when)}</b><span class="mhS${lo("hp","ap")}">${esc(String(PT("hp")))}</span></div>`:`<div class="mhC"><span class="mhV">${g.n?"VS":"AT"}</span><b>${esc(when)}</b></div>`}${S(g.h,g.hs||[],g.hc,"hp")}</div>
    <div class="mhX">${g.bowl?`<b>${esc(g.bowl)}</b>`:g.n?"<span>Neutral site</span>":""}<span class="mhTv"></span></div>
    ${p?`<div class="mhW2"><span><b>${Math.round(100*(1-p.wh))}%</b> ${esc(T(g.a).abbr)}</span><i><u style="width:${(100*(1-p.wh)).toFixed(1)}%"></u></i><span>${esc(T(g.h).abbr)} <b>${Math.round(100*p.wh)}%</b></span></div>`:""}</div>`}
 /* players to watch: this week's projections, best two or three per team */
