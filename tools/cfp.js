@@ -53,16 +53,22 @@ function road(g,I,lo){const G=cg(),by=(r,k)=>G.find(x=>{const i=info(x);return i
  if(I.r!=="title"){let f="";if(I.r==="semi"){const o=G.find(x=>info(x).r==="semi"&&x!==g);f=face(o)}step("National title","Las Vegas","Mon, Jan 25",f)}
  return S.length>1?`<ol class="cfR">${S.join("")}</ol>`:""}
 function left(k){const s=Date.parse(k)-Date.now();if(!(s>0))return"";const d=Math.floor(s/864e5),h=Math.floor(s%864e5/36e5),m=Math.floor(s%36e5/6e4);const u=(n,w)=>`<span><b>${n}</b>${w}${n===1?"":"s"}</span>`;return d?u(d,"day")+u(h,"hour"):h?u(h,"hour")+u(m,"minute"):u(m,"minute")}
+/* an original bracket mark: the lit part is the round being played. Not the CFP's logo. */
+const MK={r1:["M2 8H14V24H2M2 40H14V56H2","M118 8H106V24H118M118 40H106V56H118"],qf:["M14 16H28V48H14","M106 16H92V48H106"],semi:["M28 32H45","M92 32H75"]},DM="M60 17L75 32L60 47L45 32Z";
+const markP=round=>[...["r1","qf","semi"].map(k=>({d:MK[k].join(""),on:k===round})),{d:DM,on:round==="title",f:1}];
+const mark=(round,ac)=>`<svg class="cfM" viewBox="0 0 120 64" role="img" aria-label="Playoff bracket">${markP(round).map(p=>`<path d="${p.d}" fill="${p.f?(p.on?ac:"rgba(5,8,13,.35)"):"none"}" stroke="${p.on?ac:"rgba(255,255,255,.5)"}" stroke-width="${p.on?5:3}" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}</svg>`;
+const svg=(k,w,h,wet)=>{const c=SC[k]();return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${c.d}</defs><rect width="${W}" height="${H}" fill="url(#cfS)"/>${c.s}${wet?rain():""}</svg>`};
+const rain=()=>`<g class="cfWet" stroke="#dfeaff" stroke-width="1.4" opacity=".4">${(()=>{const R=rnd(3);let o="";for(let i=0;i<130;i++){const x=R()*1300,y=R()*H,l=16+R()*22;o+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${(-l*.3).toFixed(0)} ${l.toFixed(0)}"/>`}return o})()}</g>`;
 let N=0;
 function head(g,X){const I=info(g),n="cf"+(++N),c=SC[I.k](),fx=s=>s.replace(/cfS|cfG/g,m=>n+m[2]),f=g.final,L=!f&&X.live(g),pt=x=>f?f[x]:L?(x==="ap"?L.as:L.hs):null,sc=pt("ap")!=null&&pt("hp")!=null,p=X.isPre(g)?X.proj(g):null,[ca,ch]=X.col(g),t1=T(g.a).c1,t2=T(g.h).c1;
  const wet=g.wx&&g.wx.pp>=50&&/^(rose|campus)$/.test(I.k);const lo=t=>X.logo(t,"s");
  const team=(t,st,cf,x)=>{const s=seed(t),w=f&&+f[x]<+f[x==="ap"?"hp":"ap"];return`<div class="mhT mh${x==="ap"?"A":"H"}">${X.logo(t)}<div class="mhI"><div class="mhN">${esc(t)}</div><div class="mhR">${s?`<b>${s} seed</b>`:""}${st[2]?`<span>${esc(rec(g,t,st[2]))}</span>`:""}${cf?cchip(cf):""}</div></div>${sc?`<span class="mhS${w?" lo":""}">${esc(String(pt(x)))}</span>`:""}</div>`};
  const when=f?"Final":L?(L.det||"Live"):kick(g.k),cd=!f&&!L?left(g.k):"";
  return`<div class="mh cfp k-${I.k}${sc?" sc":""}" style="--a:${t1};--h:${t2};--ca:${ca};--ch:${ch};--bw:${c.ac}">
-  <svg class="cfBg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${fx(c.d)}</defs><rect width="${W}" height="${H}" fill="url(#${n}S)"/>${fx(c.s)}${wet?`<g class="cfWet" stroke="#dfeaff" stroke-width="1.4" opacity=".4">${(()=>{const R=rnd(3);let o="";for(let i=0;i<130;i++){const x=R()*1300,y=R()*H,l=16+R()*22;o+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${(-l*.3).toFixed(0)} ${l.toFixed(0)}"/>`}return o})()}</g>`:""}</svg><i class="cfSh"></i>
-  <div class="mhP"><i class="mhBA"></i><i class="mhBH"></i>${team(g.a,g.as||[],g.ac,"ap")}<div class="mhC"><span class="cfK">${I.r==="title"?"Playoff":I.r==="r1"?"College Football Playoff":"Playoff "+I.round.toLowerCase()}</span><span class="cfN">${esc(I.name)}</span><b class="cfW${L?" lv":""}">${esc(when)}</b>${cd?`<span class="cfD" data-k="${esc(g.k)}">${cd}</span>`:""}</div>${team(g.h,g.hs||[],g.hc,"hp")}</div>
+  <svg class="cfBg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${fx(c.d)}</defs><rect width="${W}" height="${H}" fill="url(#${n}S)"/>${fx(c.s)}${wet?rain():""}</svg><i class="cfSh"></i>
+  <div class="mhP"><i class="mhBA"></i><i class="mhBH"></i>${team(g.a,g.as||[],g.ac,"ap")}<div class="mhC">${window.CFPX.mk?mark(I.r,c.ac):""}<span class="cfK">${I.r==="title"?"Playoff":I.r==="r1"?"College Football Playoff":"Playoff "+I.round.toLowerCase()}</span><span class="cfN">${esc(I.name)}</span><b class="cfW${L?" lv":""}">${esc(when)}</b>${cd?`<span class="cfD" data-k="${esc(g.k)}">${cd}</span>`:""}</div>${team(g.h,g.hs||[],g.hc,"hp")}</div>
   <div class="mhX"><span class="mhTv"></span></div>
   ${p?`<div class="mhW2"><span><b>${Math.round(100*(1-p.wh))}%</b> ${esc(T(g.a).abbr)}</span><i><u style="width:${(100*(1-p.wh)).toFixed(1)}%"></u></i><span>${esc(T(g.h).abbr)} <b>${Math.round(100*p.wh)}%</b></span></div>`:""}${road(g,I,lo)}</div>`}
 setInterval(()=>{const e=document.querySelector("#muDetail .cfD");if(e&&e.offsetParent){const h=left(e.dataset.k);if(e.innerHTML!==h)e.innerHTML=h}},2e4);
-window.CFPX={is,head,info};
+window.CFPX={is,head,info,svg,markP,seed,rec,path:PATH,ac:k=>SC[k]().ac,games:cg};
 })();
