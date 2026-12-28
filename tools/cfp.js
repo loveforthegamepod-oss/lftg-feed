@@ -52,7 +52,7 @@ function road(g,I,lo){const G=cg(),by=(r,k)=>G.find(x=>{const i=info(x);return i
  if(I.r==="qf"){const p=PATH[I.k];if(p)step("Semifinal",p[1],p[2],face(by("qf",p[0])))}
  if(I.r!=="title"){let f="";if(I.r==="semi"){const o=G.find(x=>info(x).r==="semi"&&x!==g);f=face(o)}step("National title","Las Vegas","Mon, Jan 25",f)}
  return S.length>1?`<ol class="cfR">${S.join("")}</ol>`:""}
-function left(k){const s=Date.parse(k)-Date.now();if(!(s>0))return"";const d=Math.floor(s/864e5),h=Math.floor(s%864e5/36e5),m=Math.floor(s%36e5/6e4);const u=(n,w)=>`<span><b>${n}</b>${w}${n===1?"":"s"}</span>`;return d?u(d,"day")+u(h,"hour"):h?u(h,"hour")+u(m,"minute"):u(m,"minute")}
+function left(k){const s=Date.parse(k)-Date.now();if(!(s>0))return"";const d=Math.floor(s/864e5),h=Math.floor(s%864e5/36e5),m=Math.floor(s%36e5/6e4);const u=(n,w)=>`<span><b>${n}</b>${w}${n===1?"":"s"}</span>`;return d?u(d,"day")+(h?u(h,"hour"):""):h?u(h,"hour")+(m?u(m,"minute"):""):u(m,"minute")}
 /* an original bracket mark: the lit part is the round being played. Not the CFP's logo. */
 const MK={r1:["M2 8H14V24H2M2 40H14V56H2","M118 8H106V24H118M118 40H106V56H118"],qf:["M14 16H28V48H14","M106 16H92V48H106"],semi:["M28 32H45","M92 32H75"]},DM="M60 17L75 32L60 47L45 32Z";
 const markP=round=>[...["r1","qf","semi"].map(k=>({d:MK[k].join(""),on:k===round})),{d:DM,on:round==="title",f:1}];
@@ -70,5 +70,5 @@ function head(g,X){const I=info(g),n="cf"+(++N),c=SC[I.k](),fx=s=>s.replace(/cfS
   <div class="mhX"><span class="mhTv"></span></div>
   ${p?`<div class="mhW2"><span><b>${Math.round(100*(1-p.wh))}%</b> ${esc(T(g.a).abbr)}</span><i><u style="width:${(100*(1-p.wh)).toFixed(1)}%"></u></i><span>${esc(T(g.h).abbr)} <b>${Math.round(100*p.wh)}%</b></span></div>`:""}${road(g,I,lo)}</div>`}
 setInterval(()=>{const e=document.querySelector("#muDetail .cfD");if(e&&e.offsetParent){const h=left(e.dataset.k);if(e.innerHTML!==h)e.innerHTML=h}},2e4);
-window.CFPX={is,head,info,svg,markP,seed,rec,path:PATH,ac:k=>SC[k]().ac,games:cg};
+window.CFPX={is,head,info,svg,markP,seed,rec,path:PATH,ac:k=>SC[k]().ac,games:cg,mk:1};
 })();
