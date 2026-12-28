@@ -133,7 +133,7 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
     s=s.replace('My model, Vegas and the committee, graded on every bowl.','Who picks more bowl winners, my model or Vegas?')
     css=css+(open('/home/claude/gameblocks/feat.css').read()+open('/home/claude/gameblocks/members.css').read()+open('/home/claude/gameblocks/ytpop.css').read()+'@media(max-width:899px){body{--ypb:64px}}' if not LF else '')+open('/home/claude/gameblocks/app.css').read()+open('/home/claude/gameblocks/fx.css').read().replace('/*SITE*/','')+open('/home/claude/gameblocks/mh.css').read()+(open('/home/claude/gameblocks/cfp.css').read() if p.endswith('reed.html') else '')+open('/home/claude/gameblocks/lb.css').read()+(open('/home/claude/gameblocks/field.css').read() if p.endswith('reed.html') else '')
     BRN='RKR' if p.endswith('reed.html') else 'LFTG'
-    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+(open('/home/claude/gameblocks/cfp.js').read() if p.endswith('reed.html') else '')+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+open('/home/claude/gameblocks/lb.js').read()+aj
+    aj=open('/home/claude/gameblocks/fx.js').read()+open('/home/claude/gameblocks/clip.js').read()+(open('/home/claude/gameblocks/cfp.js').read()+open('/home/claude/gameblocks/cfpsig.js').read() if p.endswith('reed.html') else '')+open('/home/claude/gameblocks/mh.js').read().replace('RKR',BRN)+open('/home/claude/gameblocks/lb.js').read()+aj
     # ---- speed (Dec 22): logos drawn ahead of time, pages built only when opened ----
     if '/*LZ*/' not in s:
         LJ=json.load(open('/home/claude/gameblocks/logos.json'))

@@ -68,7 +68,7 @@ function head(g,X){const I=info(g),n="cf"+(++N),c=SC[I.k](),fx=s=>s.replace(/cfS
   <svg class="cfBg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${fx(c.d)}</defs><rect width="${W}" height="${H}" fill="url(#${n}S)"/>${fx(c.s)}${wet?rain():""}</svg><i class="cfSh"></i>
   <div class="mhP"><i class="mhBA"></i><i class="mhBH"></i>${team(g.a,g.as||[],g.ac,"ap")}<div class="mhC">${window.CFPX.mk?mark(I.r,c.ac):""}<span class="cfK">${I.r==="title"?"Playoff":I.r==="r1"?"College Football Playoff":"Playoff "+I.round.toLowerCase()}</span><span class="cfN">${esc(I.name)}</span><b class="cfW${L?" lv":""}">${esc(when)}</b>${cd?`<span class="cfD" data-k="${esc(g.k)}">${cd}</span>`:""}</div>${team(g.h,g.hs||[],g.hc,"hp")}</div>
   <div class="mhX"><span class="mhTv"></span></div>
-  ${p?`<div class="mhW2"><span><b>${Math.round(100*(1-p.wh))}%</b> ${esc(T(g.a).abbr)}</span><i><u style="width:${(100*(1-p.wh)).toFixed(1)}%"></u></i><span>${esc(T(g.h).abbr)} <b>${Math.round(100*p.wh)}%</b></span></div>`:""}${road(g,I,lo)}</div>`}
+  ${p?`<div class="mhW2"><span><b>${Math.round(100*(1-p.wh))}%</b> ${esc(T(g.a).abbr)}</span><i><u style="width:${(100*(1-p.wh)).toFixed(1)}%"></u></i><span>${esc(T(g.h).abbr)} <b>${Math.round(100*p.wh)}%</b></span></div>`:""}${road(g,I,lo)}${CFPX.sig?CFPX.sig.html(g):""}</div>`}
 setInterval(()=>{const e=document.querySelector("#muDetail .cfD");if(e&&e.offsetParent){const h=left(e.dataset.k);if(e.innerHTML!==h)e.innerHTML=h}},2e4);
 window.CFPX={is,head,info,svg,markP,seed,rec,path:PATH,ac:k=>SC[k]().ac,games:cg,mk:1};
 })();
