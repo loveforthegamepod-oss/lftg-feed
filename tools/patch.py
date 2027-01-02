@@ -105,6 +105,8 @@ function dfetch(u,o){if(PUB&&/^data\\//.test(u)){const f="files/"+u.slice(5);ret
         s=s.replace('<h1>My Team alerts</h1>','<h1>Alerts</h1>').replace('What happened with your team since you last looked.','News and line moves as they come in.')
         if 'id="alBell"' not in s: R('<div class="stamp" id="stamp">','<a id="alBell" href="#alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg><b hidden></b></a><div class="stamp" id="stamp">')
         aj=aj+'\n'+open('/home/claude/gameblocks/ytpop.js').read()
+        aj=aj+'\n'+open('/home/claude/gameblocks/stats.js').read()
+        assert '/*RKSTAT*/' in s
         if '"simclip")return;function' not in s and '/*SCLIP*/' not in s: R('function queueBuild(ms){if(gsel==="simvid")return;','function queueBuild(ms){/*SCLIP*/if(gsel==="simvid"||gsel==="simclip")return;');R('async function build(quiet){if(gsel==="simvid")return;','async function build(quiet){if(gsel==="simvid"||gsel==="simclip")return;')
         if 'data-v="whatif"' not in s:
             R('  <a href="#predict" data-v="predict">','  <a href="#whatif" data-v="whatif"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>What if</a>\n  <a href="#predict" data-v="predict">')
